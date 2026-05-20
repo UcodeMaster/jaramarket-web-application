@@ -36,8 +36,8 @@ function AppContent() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<PageTransition><Home /></PageTransition>} />
-            <Route path="/marketplace" element={<PageTransition><Marketplace /></PageTransition>} />
-            <Route path="/cart" element={<PageTransition><Cart /></PageTransition>} />
+            <Route path="/marketplace" element={<PrivateRoute><PageTransition><Marketplace /></PageTransition></PrivateRoute>} />
+            <Route path="/cart" element={<PrivateRoute><PageTransition><Cart /></PageTransition></PrivateRoute>} />
             <Route path="/checkout" element={<PrivateRoute><PageTransition><Checkout /></PageTransition></PrivateRoute>} />
             <Route path="/wallet" element={<PrivateRoute><PageTransition><Wallet /></PageTransition></PrivateRoute>} />
             <Route path="/support" element={<PageTransition><Support /></PageTransition>} />

@@ -61,7 +61,8 @@ const Marketplace = () => {
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
-      const matchesCat = activeCat === null || p.category_id === activeCat;
+      // Products can have multiple categories, check if any match activeCat
+      const matchesCat = activeCat === null || (p.categories && p.categories.some(cat => cat.id === activeCat));
       const q = searchQuery.toLowerCase();
       const matchesSearch = !q || (
         p.name?.toLowerCase().includes(q) ||
@@ -75,7 +76,7 @@ const Marketplace = () => {
     <div className="animate-fade section-padding" style={{ paddingTop: '120px' }}>
       <SEO 
         title="Marketplace" 
-        description="Browse quality food products and verified vendors in our premium marketplace." 
+        description="Browse quality food products in our premium marketplace." 
       />
       
       {/* ── Page Header ── */}
@@ -84,7 +85,7 @@ const Marketplace = () => {
           Explore the <span className="gradient-text">Market</span>
         </h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '18px' }}>
-          Fresh ingredients from trusted local vendors, delivered to your door.
+          Fresh ingredients delivered to your door.
         </p>
       </div>
 
@@ -102,7 +103,7 @@ const Marketplace = () => {
             />
             <input 
               type="text" 
-              placeholder="Search products, vendors, or categories..."
+              placeholder="Search products or categories..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -245,7 +246,7 @@ const Marketplace = () => {
           <button 
             className="btn-primary" 
             style={{ marginTop: '24px' }}
-            onClick={() => window.location.reload()}
+            onClick={() => fetchData()}
           >
             Try Again
           </button>
@@ -253,28 +254,6 @@ const Marketplace = () => {
       ) : (
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '80px' }}>
           
-          {/* Featured Vendors Section */}
-          {activeCat === null && vendors.length > 0 && (
-            <section>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px' }}>
-                <div>
-                  <h2 style={{ fontSize: '28px', marginBottom: '8px' }}>Top Vendors</h2>
-                  <p style={{ color: 'var(--text-secondary)' }}>Quality assured local businesses</p>
-                </div>
-                <button style={{ color: 'var(--primary)', fontWeight: '600' }}>View All</button>
-              </div>
-              <div style={{ 
-                display: 'grid', 
-                gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', 
-                gap: '24px' 
-              }}>
-                {vendors.slice(0, 3).map(vendor => (
-                  <VendorCard key={vendor.id} vendor={vendor} />
-                ))}
-              </div>
-            </section>
-          )}
-
           {/* Products Section */}
           <section>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '32px' }}>
