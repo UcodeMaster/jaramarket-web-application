@@ -6,16 +6,26 @@ import axiosInstance from './axios';
  */
 
 export const getProducts = async () => {
-  const response = await axiosInstance.get('/api/products');
-  return response.data;
+  try {
+    const response = await axiosInstance.get('/jaram/fetch/product');
+    return response.data;
+  } catch (error) {
+    console.warn("getProducts failed, returning empty list:", error);
+    return { data: [] };
+  }
 };
 
 export const getProductById = async (id) => {
-  const response = await axiosInstance.get(`/api/products/${id}`);
+  const response = await axiosInstance.get(`/jaram/fetch/product/${id}`);
   return response.data;
 };
 
 export const searchAdvertisements = async () => {
-  const response = await axiosInstance.get('/jaram/advertisements');
-  return response.data;
+  try {
+    const response = await axiosInstance.get('/jaram/advertisements');
+    return response.data;
+  } catch (error) {
+    console.warn("searchAdvertisements failed, returning empty list:", error);
+    return { data: [] };
+  }
 };
