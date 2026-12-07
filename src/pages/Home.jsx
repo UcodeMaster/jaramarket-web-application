@@ -1,13 +1,9 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
-  Building, Users, BarChart, Target, Shield,
-  Layers, Package, CreditCard, Smartphone, Truck,
-  Factory, Utensils, Home as HomeIcon, School,
-  Brain, TrendingUp, PieChart, Zap as ZapIcon,
-  CheckCircle, Award, Globe as GlobeIcon,
-  Calendar, Briefcase,
-  ChefHat, ListChecks, ShoppingBag, Clock
+  ArrowRight, Award, Brain, Briefcase, Building, Calendar, CheckCircle, ChefHat,
+  Clock, CreditCard, Factory, Globe as GlobeIcon, Home as HomeIcon, Layers,
+  ListChecks, Package, PieChart, School, Shield, ShoppingBag, Smartphone, Target,
+  TrendingUp, Truck, Users, Utensils, Zap as ZapIcon
 } from 'lucide-react';
 import SEO from '../components/SEO';
 
@@ -179,158 +175,110 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ── How It Works ── */}
-      <section style={{ padding: '100px 0' }}>
+      {/* ── Platform Model ── */}
+      <section className="platform">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 44px)', marginBottom: '16px' }}>
-              The Platform <span className="gradient-text">Model</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '600px', margin: '0 auto' }}>
-              JaraMarket operates at the intersection of four pillars — each reinforcing the other to create
-              a defensible, scalable food supply infrastructure.
+          <div className="sec-head">
+            <div>
+              <span className="section-eyebrow">The Platform Model</span>
+              <h2 className="sec-title">
+                Four pillars. <span className="gradient-text">One food supply infrastructure.</span>
+              </h2>
+            </div>
+            <p className="sec-intro">
+              JaraMarket operates at the intersection of four pillars, each reinforcing the others
+              to create a defensible, scalable food supply infrastructure.
             </p>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '32px'
-          }}>
-            <PillarCard
-              icon={<Layers size={24} />}
-              number="01"
-              title="Digital Commerce"
-              desc="Consumer-facing marketplace for recipe-based ingredient ordering. Seamless checkout, service fees, and recurring engagement."
-            />
-            <PillarCard
-              icon={<Users size={24} />}
-              number="02"
-              title="Vendor Infrastructure"
-              desc="Digital onboarding of traditional market vendors. Dedicated devices, order management, performance monitoring, and automated settlement."
-            />
-            <PillarCard
-              icon={<Package size={24} />}
-              number="03"
-              title="Procurement Technology"
-              desc="Smart ingredient matching, inventory visibility, demand forecasting, and supplier integration for efficient sourcing at scale."
-            />
-            <PillarCard
-              icon={<Truck size={24} />}
-              number="04"
-              title="Logistics Intelligence"
-              desc="Ryda Dispatch network — route optimization, real-time tracking, multi-vendor consolidation, and last-mile delivery coordination."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Revenue Streams ── */}
-      <section style={{
-        padding: '80px 0',
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--card-border)',
-        borderBottom: '1px solid var(--card-border)'
-      }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 44px)', marginBottom: '16px' }}>
-              Diversified <span className="gradient-text">Revenue Streams</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '560px', margin: '0 auto' }}>
-              Multiple monetization layers across the value chain — from consumer transactions to enterprise partnerships.
-            </p>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '24px'
-          }}>
-            <RevenueCard
-              icon={<CreditCard size={24} />}
-              title="Consumer Service Fees"
-              desc="Transaction fees on every ingredient order placed through the platform."
-              metric="Primary Revenue"
-            />
-            <RevenueCard
-              icon={<Shield size={24} />}
-              title="Vendor Transaction Fees"
-              desc="Commission on vendor sales facilitated through the marketplace."
-              metric="Recurring Revenue"
-            />
-            <RevenueCard
-              icon={<BarChart size={24} />}
-              title="Supplier & Brand Advertising"
-              desc="Promoted placements, sponsored recipes, and featured ingredient listings."
-              metric="Growth Revenue"
-            />
-            <RevenueCard
-              icon={<Building size={24} />}
-              title="Commercial Partnerships"
-              desc="Enterprise contracts with hotels, restaurants, schools, and institutions."
-              metric="Enterprise Revenue"
-            />
+          <div className="platform-grid">
+            {[
+              {
+                icon: <Layers size={24} />,
+                title: 'Digital Commerce',
+                desc: 'Consumer-facing marketplace for recipe-based ingredient ordering, built for recurring engagement.',
+                points: ['Recipe-based ordering', 'Seamless checkout', 'Service fees'],
+              },
+              {
+                icon: <Users size={24} />,
+                title: 'Vendor Infrastructure',
+                desc: 'Digital onboarding of traditional market vendors, giving them the tools to fulfil orders reliably.',
+                points: ['Dedicated devices', 'Order management', 'Automated settlement'],
+              },
+              {
+                icon: <Package size={24} />,
+                title: 'Procurement Technology',
+                desc: 'Efficient sourcing at scale through data and direct supplier integration.',
+                points: ['Smart ingredient matching', 'Inventory visibility', 'Demand forecasting'],
+              },
+              {
+                icon: <Truck size={24} />,
+                title: 'Logistics Intelligence',
+                desc: 'The Ryda Dispatch network coordinates every order from market stall to doorstep.',
+                points: ['Route optimisation', 'Real-time tracking', 'Multi-vendor consolidation'],
+              },
+            ].map((pillar, i) => (
+              <article key={pillar.title} className="platform-card">
+                <div className="platform-card-top">
+                  <span className="platform-card-icon">{pillar.icon}</span>
+                  <span className="platform-card-num">0{i + 1}</span>
+                </div>
+                <h3 className="platform-card-title">{pillar.title}</h3>
+                <p className="platform-card-desc">{pillar.desc}</p>
+                <ul className="platform-card-points">
+                  {pillar.points.map((pt) => (
+                    <li key={pt}><CheckCircle size={16} />{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── Vendor Network ── */}
-      <section className="section-padding">
-        <div className="container">
-          <div className="responsive-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '80px',
-            alignItems: 'center'
-          }}>
-            <div>
-              <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', marginBottom: '20px' }}>
-                Empowering Every Vendor as a <span className="gradient-text">Fulfilment Partner</span>
-              </h2>
-              <p style={{
-                fontSize: '17px',
-                color: 'var(--text-secondary)',
-                marginBottom: '32px',
-                lineHeight: '1.7'
-              }}>
-                JaraMarket transforms traditional market vendors into digital fulfilment partners —
-                providing the technology, tools, and infrastructure to scale their business while ensuring
-                reliable supply for our customers.
-              </p>
-              <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
-                <VendorFeature icon={<CheckCircle size={16} />} text="Digital onboarding of traditional market vendors" />
-                <VendorFeature icon={<Smartphone size={16} />} text="Dedicated Jara Vendor devices for order management" />
-                <VendorFeature icon={<CheckCircle size={16} />} text="Real-time order acceptance and fulfilment tracking" />
-                <VendorFeature icon={<BarChart size={16} />} text="Vendor performance monitoring and analytics" />
-                <VendorFeature icon={<Package size={16} />} text="Complete transaction and sales records" />
-                <VendorFeature icon={<CreditCard size={16} />} text="Automated payment and settlement infrastructure" />
-              </ul>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+      <section className="vendors">
+        <div className="container vendors-grid">
+          <div>
+            <span className="section-eyebrow">For Vendors</span>
+            <h2 className="sec-title">
+              Every vendor, a <span className="gradient-text">fulfilment partner.</span>
+            </h2>
+            <p className="sec-lead">
+              JaraMarket transforms traditional market vendors into digital fulfilment partners,
+              providing the technology, tools and infrastructure to scale their business while
+              ensuring reliable supply for our customers.
+            </p>
+            <ul className="check-list">
               {[
-                { icon: <Users size={28} />, label: '10,000+ Vendors', desc: 'Target onboarded' },
-                { icon: <Smartphone size={28} />, label: 'Digital Devices', desc: 'Deployed per vendor' },
-                { icon: <ZapIcon size={28} />, label: 'Real-time Orders', desc: 'Instant acceptance' },
-                { icon: <CreditCard size={28} />, label: 'Auto Settlement', desc: 'Daily payouts' },
-              ].map(({ icon, label, desc }) => (
-                <div key={label} className="card glass" style={{ textAlign: 'center', padding: '32px 20px' }}>
-                  <div style={{
-                    width: '56px',
-                    height: '56px',
-                    background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-                    borderRadius: '16px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--btn-text)',
-                    margin: '0 auto 16px'
-                  }}>
-                    {icon}
-                  </div>
-                  <p style={{ fontWeight: '700', fontSize: '18px', marginBottom: '4px' }}>{label}</p>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>{desc}</p>
+                'Digital onboarding of market vendors',
+                'Dedicated Jara Vendor devices',
+                'Real-time order acceptance & tracking',
+                'Performance monitoring & analytics',
+                'Complete transaction & sales records',
+                'Automated payment & settlement',
+              ].map((text) => (
+                <li key={text}><CheckCircle size={18} />{text}</li>
+              ))}
+            </ul>
+            <Link to="/contact" className="btn-primary sec-btn">
+              Become a Vendor <ArrowRight size={18} />
+            </Link>
+          </div>
+
+          <div className="vendors-panel">
+            <p className="vendors-panel-label">Vendor toolkit</p>
+            <div className="vendors-stats">
+              {[
+                { icon: <Users size={22} />, value: '10,000+', label: 'Vendors targeted for onboarding' },
+                { icon: <Smartphone size={22} />, value: '1 device', label: 'Dedicated per vendor' },
+                { icon: <ZapIcon size={22} />, value: 'Real-time', label: 'Instant order acceptance' },
+                { icon: <CreditCard size={22} />, value: 'Daily', label: 'Automated payouts' },
+              ].map((s) => (
+                <div key={s.label} className="vendors-stat">
+                  <span className="vendors-stat-icon">{s.icon}</span>
+                  <p className="vendors-stat-value">{s.value}</p>
+                  <p className="vendors-stat-label">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -339,437 +287,194 @@ const Home = () => {
       </section>
 
       {/* ── Jara Corporate ── */}
-      <section style={{ padding: '100px 0', background: 'var(--bg-secondary)' }}>
+      <section className="corporate">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 44px)', marginBottom: '16px' }}>
-              Jara <span className="gradient-text">Corporate</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '600px', margin: '0 auto' }}>
-              A dedicated B2B division serving high-volume institutional buyers with reliable, scheduled,
-              and cost-optimized food supply procurement.
+          <div className="sec-head">
+            <div>
+              <span className="section-eyebrow">Jara Corporate</span>
+              <h2 className="sec-title">
+                Food supply for <span className="gradient-text">institutions that can&apos;t run out.</span>
+              </h2>
+            </div>
+            <p className="sec-intro">
+              A dedicated B2B division serving high-volume institutional buyers with reliable,
+              scheduled and cost-optimised food supply procurement.
             </p>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '24px'
-          }}>
+          <div className="corporate-grid">
             {[
-              { icon: <Building size={24} />, title: 'Hotels', desc: 'Daily fresh ingredient supply for kitchens' },
-              { icon: <Utensils size={24} />, title: 'Restaurants', desc: 'Consistent quality & volume for menus' },
-              { icon: <HomeIcon size={24} />, title: 'Apartments', desc: 'Resident meal ingredient subscriptions' },
-              { icon: <Factory size={24} />, title: 'Catering Companies', desc: 'Bulk orders for events & functions' },
-              { icon: <Briefcase size={24} />, title: 'Corporate Offices', desc: 'Employee meal programs & pantries' },
-              { icon: <School size={24} />, title: 'Schools & Institutions', desc: 'Nutrition-compliant food procurement' },
-            ].map(({ icon, title, desc }) => (
-              <div key={title} className="card glass" style={{ padding: '32px 24px', textAlign: 'center' }}>
-                <div style={{
-                  width: '56px',
-                  height: '56px',
-                  background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-                  borderRadius: '16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--btn-text)',
-                  margin: '0 auto 20px'
-                }}>
-                  {icon}
+              { icon: <Building size={22} />, title: 'Hotels', desc: 'Daily fresh ingredient supply for kitchens' },
+              { icon: <Utensils size={22} />, title: 'Restaurants', desc: 'Consistent quality and volume for menus' },
+              { icon: <HomeIcon size={22} />, title: 'Apartments', desc: 'Resident meal ingredient subscriptions' },
+              { icon: <Factory size={22} />, title: 'Catering Companies', desc: 'Bulk orders for events and functions' },
+              { icon: <Briefcase size={22} />, title: 'Corporate Offices', desc: 'Employee meal programmes and pantries' },
+              { icon: <School size={22} />, title: 'Schools & Institutions', desc: 'Nutrition-compliant food procurement' },
+            ].map((c) => (
+              <div key={c.title} className="corporate-item">
+                <span className="corporate-icon">{c.icon}</span>
+                <div>
+                  <h3 className="corporate-title">{c.title}</h3>
+                  <p className="corporate-desc">{c.desc}</p>
                 </div>
-                <h3 style={{ fontSize: '20px', marginBottom: '8px' }}>{title}</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6' }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="corporate-cta">
+            <p>Need scheduled, high-volume supply for your organisation?</p>
+            <Link to="/contact" className="btn-primary sec-btn">
+              Talk to Jara Corporate <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Meal Predictor ── */}
+      <section className="predictor">
+        <div className="container predictor-grid">
+          <div>
+            <span className="section-eyebrow">Meal Predictor</span>
+            <h2 className="sec-title">
+              Eat well, <span className="gradient-text">planned for you.</span>
+            </h2>
+            <p className="sec-lead">
+              AI-powered meal planning for health-conscious users, especially those with
+              underlying conditions. Automatic ingredient identification, nutritional
+              optimisation and seamless ordering.
+            </p>
+            <blockquote className="predictor-quote">
+              &ldquo;Statistics show that we are what we eat. Eat well and live well.&rdquo;
+            </blockquote>
+          </div>
+
+          <div className="predictor-list">
+            {[
+              { icon: <Award size={22} />, title: 'Meal-Planning Subscriptions', desc: 'Tiered monthly and annual plans with personalised nutrition goals, condition-specific menus and automated shopping lists.' },
+              { icon: <Calendar size={22} />, title: 'Weekly & Monthly Meal Plans', desc: 'Pre-curated plans for families, fitness enthusiasts, medical diets (diabetic, hypertension, keto) and cultural preferences.' },
+              { icon: <Brain size={22} />, title: 'Smart Recommendations', desc: 'Suggestions based on health data, seasonal availability, budget and vendor proximity.' },
+            ].map((m) => (
+              <div key={m.title} className="predictor-item">
+                <span className="predictor-icon">{m.icon}</span>
+                <div>
+                  <h3 className="predictor-title">{m.title}</h3>
+                  <p className="predictor-desc">{m.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Meal Predictor ── */}
-      <section className="section-padding" style={{
-        background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)',
-      }}>
-        <div className="container">
-          <div className="responsive-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '60px',
-            alignItems: 'center'
-          }}>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{
-                width: '80px',
-                height: '80px',
-                background: 'rgba(255,255,255,0.15)',
-                borderRadius: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 24px',
-                border: '1px solid rgba(255,255,255,0.2)'
-              }}>
-                <Brain size={36} color="#fff" />
-              </div>
-              <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', marginBottom: '20px', color: '#fff' }}>
-                <span className="gradient-text" style={{
-                  background: 'linear-gradient(135deg, #fff, #FFE080)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent'
-                }}>
-                  Meal Predictor
-                </span>
-              </h2>
-              <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.9)', marginBottom: '24px', lineHeight: '1.7' }}>
-                AI-powered meal planning for health-conscious users — especially those with underlying conditions.
-                Automatic ingredient identification, nutritional optimization, and seamless ordering.
-              </p>
-              <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.75)', fontStyle: 'italic', lineHeight: '1.6' }}>
-                "Statistics show that we are what we eat. Eat well and live well."
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              <MonetizationCard
-                icon={<Award size={24} />}
-                title="Paid Meal-Planning Subscriptions"
-                desc="Tiered monthly/annual plans with personalized nutrition goals, condition-specific menus, and automated shopping lists."
-              />
-              <MonetizationCard
-                icon={<Calendar size={24} />}
-                title="Weekly & Monthly Meal Plans"
-                desc="Pre-curated plans for families, fitness enthusiasts, medical diets (diabetic, hypertension, keto), and cultural preferences."
-              />
-              <MonetizationCard
-                icon={<TrendingUp size={24} />}
-                title="Premium Meal Recommendations"
-                desc="AI-driven suggestions based on health data, seasonal availability, budget optimization, and vendor proximity."
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── Investment Opportunities ── */}
-      <section style={{ padding: '100px 0' }}>
+      <section className="invest">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 44px)', marginBottom: '16px' }}>
-              Investment <span className="gradient-text">Opportunities</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '600px', margin: '0 auto' }}>
-              Multiple pathways to participate in building Africa's food supply infrastructure.
+          <div className="sec-head">
+            <div>
+              <span className="section-eyebrow">Partner &amp; Invest</span>
+              <h2 className="sec-title">
+                Build Africa&apos;s food infrastructure <span className="gradient-text">with us.</span>
+              </h2>
+            </div>
+            <p className="sec-intro">
+              Multiple pathways to participate in building Africa&apos;s food supply infrastructure,
+              from performance-based referrals to strategic partnership.
             </p>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '24px'
-          }}>
-            <InvestmentCard
-              icon={<Target size={24} />}
-              title="Jara Franchise"
-              desc="Territory-based franchise model for market operations, vendor onboarding, and logistics coordination in new cities."
-              highlight="Territory Rights"
-            />
-            <InvestmentCard
-              icon={<Users size={24} />}
-              title="Refer & Earn"
-              desc="Commission-based referral program for vendor acquisition, customer onboarding, and corporate lead generation."
-              highlight="Performance-Based"
-            />
-            <InvestmentCard
-              icon={<PieChart size={24} />}
-              title="Share Holding"
-              desc="Equity participation in the platform — benefiting from transaction volume growth across all revenue streams."
-              highlight="Equity Upside"
-            />
-            <InvestmentCard
-              icon={<Award size={24} />}
-              title="Co-Founder Partnership"
-              desc="Strategic operational partnership with equity, governance rights, and revenue share in specific verticals or geographies."
-              highlight="Strategic Role"
-            />
+          <div className="invest-grid">
+            {[
+              { icon: <Target size={22} />, tag: 'Territory Rights', title: 'Jara Franchise', desc: 'Territory-based franchise model for market operations, vendor onboarding and logistics coordination in new cities.' },
+              { icon: <Users size={22} />, tag: 'Performance-Based', title: 'Refer & Earn', desc: 'Commission-based referral programme for vendor acquisition, customer onboarding and corporate lead generation.' },
+              { icon: <PieChart size={22} />, tag: 'Equity Upside', title: 'Shareholding', desc: 'Equity participation in the platform, benefiting from transaction volume growth across all revenue streams.' },
+              { icon: <Award size={22} />, tag: 'Strategic Role', title: 'Co-Founder Partnership', desc: 'Strategic operational partnership with equity, governance rights and revenue share in specific verticals or geographies.' },
+            ].map((o) => (
+              <article key={o.title} className="invest-card">
+                <div className="invest-card-top">
+                  <span className="invest-icon">{o.icon}</span>
+                  <span className="invest-tag">{o.tag}</span>
+                </div>
+                <h3 className="invest-title">{o.title}</h3>
+                <p className="invest-desc">{o.desc}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── Investment Positioning ── */}
-      <section style={{
-        padding: '80px 0',
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--card-border)',
-        borderBottom: '1px solid var(--card-border)'
-      }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 44px)', marginBottom: '16px' }}>
-              Our <span className="gradient-text">Investment Positioning</span>
+      <section className="moat">
+        <div className="container moat-grid">
+          <div>
+            <span className="section-eyebrow">Our Positioning</span>
+            <h2 className="sec-title">
+              Hard to copy alone. <span className="gradient-text">Nearly impossible together.</span>
             </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '700px', margin: '0 auto' }}>
-              JaraMarket's defensibility comes from the unique combination of four infrastructure layers —
-              each difficult to replicate alone, nearly impossible to replicate together.
+            <p className="sec-lead">
+              JaraMarket&apos;s defensibility comes from combining four infrastructure layers,
+              each difficult to replicate on its own.
             </p>
+
+            <ol className="moat-layers">
+              {[
+                { icon: <GlobeIcon size={20} />, title: 'Digital Commerce', desc: 'Consumer marketplace with recipe intelligence, habitual ordering and high-frequency engagement data.' },
+                { icon: <Users size={20} />, title: 'Vendor Infrastructure', desc: 'Proprietary vendor onboarding, device deployment, performance management and settlement rails.' },
+                { icon: <Package size={20} />, title: 'Procurement Technology', desc: 'Smart sourcing, supplier integration, demand forecasting and inventory orchestration.' },
+                { icon: <Truck size={20} />, title: 'Logistics Intelligence', desc: 'Ryda Dispatch network: multi-vendor consolidation, route optimisation and last-mile coordination.' },
+              ].map((l, i) => (
+                <li key={l.title} className="moat-layer">
+                  <span className="moat-num">{i + 1}</span>
+                  <div>
+                    <h3 className="moat-title">{l.icon}{l.title}</h3>
+                    <p className="moat-desc">{l.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '32px'
-          }}>
-            <PositioningCard
-              number="1"
-              icon={<GlobeIcon size={28} />}
-              title="Digital Commerce"
-              desc="Consumer marketplace with recipe intelligence, habitual ordering, and high-frequency engagement data."
-            />
-            <PositioningCard
-              number="2"
-              icon={<Users size={28} />}
-              title="Vendor Infrastructure"
-              desc="Proprietary vendor onboarding, device deployment, performance management, and settlement rails."
-            />
-            <PositioningCard
-              number="3"
-              icon={<Package size={28} />}
-              title="Procurement Technology"
-              desc="Smart sourcing algorithms, supplier integration, demand forecasting, and inventory orchestration."
-            />
-            <PositioningCard
-              number="4"
-              icon={<Truck size={28} />}
-              title="Logistics Intelligence"
-              desc="Ryda Dispatch network — multi-vendor consolidation, route optimization, and last-mile coordination."
-            />
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '60px', paddingTop: '40px', borderTop: '1px solid var(--card-border)' }}>
-            <p style={{ fontSize: '18px', color: 'var(--text-secondary)', maxWidth: '700px', margin: '0 auto 32px', lineHeight: '1.7' }}>
-              This combination creates a <strong>flywheel effect</strong>: more consumers attract more vendors,
-              which improves procurement efficiency, which lowers logistics costs, which improves consumer experience,
-              which drives more volume — compounding defensibility at every layer.
+          <aside className="moat-card">
+            <span className="moat-card-icon"><TrendingUp size={24} /></span>
+            <h3 className="moat-card-title">The JaraMarket flywheel</h3>
+            <ul className="moat-flow">
+              {['More consumers', 'More vendors', 'Better procurement', 'Lower logistics costs', 'Better experience'].map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+            <p className="moat-card-text">
+              Each turn drives more volume, compounding defensibility at every layer.
             </p>
-            <Link to="/contact" className="btn-primary" style={{ padding: '16px 32px', fontSize: '18px' }}>
-              Discuss Investment <ArrowRight size={20} />
+            <Link to="/contact" className="btn-primary sec-btn">
+              Discuss Investment <ArrowRight size={18} />
             </Link>
-          </div>
+          </aside>
         </div>
       </section>
 
       {/* ── Vision Banner ── */}
-      <section className="section-padding" style={{ textAlign: 'center' }}>
+      <section className="vision">
         <div className="container">
-          <h2 style={{ fontSize: 'clamp(26px, 4vw, 40px)', marginBottom: '20px' }}>
-            Building Africa's <span className="gradient-text">Food Future</span>
-          </h2>
-          <p style={{
-            fontSize: '18px',
-            color: 'var(--text-secondary)',
-            maxWidth: '700px',
-            margin: '0 auto 40px',
-            lineHeight: '1.7'
-          }}>
-            JaraMarket is evolving into a full African food commerce ecosystem — a recipe intelligence platform,
-            smart nutrition marketplace, vendor optimization network, and logistics-driven food infrastructure
-            company across Africa.
-          </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/contact" className="btn-primary" style={{ padding: '14px 32px', fontSize: '17px' }}>
-              Partner With Us <ArrowRight size={18} />
-            </Link>
-            <a
-              href="mailto:support@jaramarket.com.ng"
-              className="btn-outline"
-              style={{ padding: '14px 32px', fontSize: '17px' }}
-            >
-              Contact Us
-            </a>
+          <div className="vision-box">
+            <span className="section-eyebrow">Our Vision</span>
+            <h2 className="vision-title">Building Africa&apos;s food future.</h2>
+            <p className="vision-text">
+              JaraMarket is evolving into a full African food commerce ecosystem: a recipe
+              intelligence platform, smart nutrition marketplace, vendor optimisation network and
+              logistics-driven food infrastructure company.
+            </p>
+            <div className="vision-ctas">
+              <Link to="/contact" className="btn-primary sec-btn">
+                Partner With Us <ArrowRight size={18} />
+              </Link>
+              <a href="mailto:support@jaramarket.com.ng" className="vision-btn-ghost">
+                Contact Us
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </div>
   );
 };
-
-/* ── Sub-components ── */
-
-const PillarCard = ({ icon, number, title, desc }) => (
-  <div className="card glass" style={{ textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
-    <div style={{
-      position: 'absolute',
-      top: '20px',
-      right: '20px',
-      fontSize: '48px',
-      fontWeight: '800',
-      color: 'var(--primary-glow)',
-      fontFamily: 'var(--font-heading)',
-      opacity: 0.5
-    }}>
-      {number}
-    </div>
-    <div style={{
-      width: '48px',
-      height: '48px',
-      background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-      borderRadius: '12px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'var(--btn-text)',
-      marginBottom: '20px'
-    }}>
-      {icon}
-    </div>
-    <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>{title}</h3>
-    <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6' }}>{desc}</p>
-  </div>
-);
-
-const RevenueCard = ({ icon, title, desc, metric }) => (
-  <div className="card glass" style={{ textAlign: 'left', padding: '32px 24px' }}>
-    <div style={{
-      width: '48px',
-      height: '48px',
-      background: 'var(--primary-glow)',
-      borderRadius: '12px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'var(--primary)',
-      marginBottom: '20px'
-    }}>
-      {icon}
-    </div>
-    <h3 style={{ fontSize: '18px', marginBottom: '12px' }}>{title}</h3>
-    <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', marginBottom: '16px' }}>{desc}</p>
-    <span style={{
-      fontSize: '12px',
-      fontWeight: '600',
-      color: 'var(--primary)',
-      background: 'var(--primary-glow)',
-      padding: '4px 12px',
-      borderRadius: '20px',
-      textTransform: 'uppercase',
-      letterSpacing: '0.5px'
-    }}>
-      {metric}
-    </span>
-  </div>
-);
-
-const VendorFeature = ({ icon, text }) => (
-  <li style={{ display: 'flex', alignItems: 'center', gap: '12px', fontWeight: '500', fontSize: '15px' }}>
-    <div style={{
-      color: 'var(--primary)',
-      background: 'var(--primary-glow)',
-      padding: '6px',
-      borderRadius: '8px',
-      display: 'flex',
-      flexShrink: 0
-    }}>
-      {icon}
-    </div>
-    {text}
-  </li>
-);
-
-const MonetizationCard = ({ icon, title, desc }) => (
-  <div className="card glass" style={{ textAlign: 'left', padding: '24px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-      <div style={{
-        width: '44px',
-        height: '44px',
-        background: 'rgba(255,255,255,0.1)',
-        borderRadius: '12px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: '#fff',
-        flexShrink: 0
-      }}>
-        {icon}
-      </div>
-      <div style={{ flex: 1 }}>
-        <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#fff', marginBottom: '4px' }}>{title}</h3>
-        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '14px', lineHeight: '1.5', margin: 0 }}>{desc}</p>
-      </div>
-    </div>
-  </div>
-);
-
-const InvestmentCard = ({ icon, title, desc, highlight }) => (
-  <div className="card glass" style={{ textAlign: 'left', padding: '32px 24px', position: 'relative' }}>
-    <div style={{
-      position: 'absolute',
-      top: '16px',
-      right: '16px',
-      fontSize: '10px',
-      fontWeight: '700',
-      color: 'var(--primary)',
-      background: 'var(--primary-glow)',
-      padding: '4px 8px',
-      borderRadius: '4px',
-      textTransform: 'uppercase',
-      letterSpacing: '0.5px'
-    }}>
-      {highlight}
-    </div>
-    <div style={{
-      width: '48px',
-      height: '48px',
-      background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-      borderRadius: '12px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'var(--btn-text)',
-      marginBottom: '20px'
-    }}>
-      {icon}
-    </div>
-    <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>{title}</h3>
-    <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6' }}>{desc}</p>
-  </div>
-);
-
-const PositioningCard = ({ number, icon, title, desc }) => (
-  <div className="card glass" style={{ textAlign: 'left', position: 'relative', padding: '32px 24px' }}>
-    <div style={{
-      position: 'absolute',
-      top: '20px',
-      right: '20px',
-      width: '36px',
-      height: '36px',
-      background: 'var(--primary-glow)',
-      borderRadius: '50%',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'var(--primary)',
-      fontWeight: '700',
-      fontSize: '16px',
-      fontFamily: 'var(--font-heading)'
-    }}>
-      {number}
-    </div>
-    <div style={{
-      width: '56px',
-      height: '56px',
-      background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-      borderRadius: '16px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'var(--btn-text)',
-      marginBottom: '20px'
-    }}>
-      {icon}
-    </div>
-    <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>{title}</h3>
-    <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6' }}>{desc}</p>
-  </div>
-);
 
 export default Home;
