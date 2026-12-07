@@ -535,6 +535,130 @@ button {
   .hero-float, .hero-progress span { animation: none; }
 }
 
+/* ── Home Core Thesis ── */
+.thesis {
+  position: relative;
+  padding: 96px 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 100% 0%, rgba(255, 159, 0, 0.18) 0%, transparent 60%),
+    #111;
+  color: #fff;
+  overflow: hidden;
+}
+
+.thesis-head {
+  max-width: 880px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+
+.thesis-eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.thesis-statement {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.thesis-hl { color: #fff; }
+
+.thesis-punch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 10px 20px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  background: var(--primary);
+  border-radius: 100px;
+}
+
+.thesis-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.thesis-step {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: var(--transition);
+}
+
+.thesis-step:hover {
+  border-color: rgba(255, 159, 0, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-4px);
+}
+
+.thesis-step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.thesis-step-icon {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--primary);
+  background: rgba(255, 159, 0, 0.12);
+}
+
+.thesis-step-num {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.thesis-step-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.thesis-step-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 1024px) {
+  .thesis-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .thesis { padding: 64px 0; }
+  .thesis-head { margin-bottom: 40px; }
+  .thesis-steps { grid-template-columns: 1fr; }
+}
+
 /* Premium Utilities */
 
 .glass {

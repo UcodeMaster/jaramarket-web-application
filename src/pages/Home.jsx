@@ -6,7 +6,8 @@ import {
   Factory, Utensils, Home as HomeIcon, School,
   Brain, TrendingUp, PieChart, Zap as ZapIcon,
   CheckCircle, Award, Globe as GlobeIcon,
-  Calendar, Briefcase
+  Calendar, Briefcase,
+  ChefHat, ListChecks, ShoppingBag, Clock
 } from 'lucide-react';
 import SEO from '../components/SEO';
 
@@ -144,24 +145,37 @@ const Home = () => {
       </section>
 
       {/* ── Core Thesis ── */}
-      <section style={{
-        padding: '80px 0',
-        background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)',
-        textAlign: 'center'
-      }}>
+      <section className="thesis">
         <div className="container">
-          <p style={{
-            fontSize: 'clamp(22px, 4vw, 36px)',
-            fontWeight: '700',
-            color: '#fff',
-            fontStyle: 'italic',
-            maxWidth: '900px',
-            margin: '0 auto',
-            lineHeight: '1.5'
-          }}>
-            JaraMarket is a technology-enabled recipe and ingredient marketplace that helps customers decide what to cook, select recipes or ingredients, purchase what they need and receive their orders at their doorstep within minutes. We mean minutes.
-          </p>
-         
+          <div className="thesis-head">
+            <span className="thesis-eyebrow">What is JaraMarket</span>
+            <p className="thesis-statement">
+              A technology-enabled <span className="thesis-hl">recipe and ingredient marketplace</span> that
+              helps you decide what to cook, select recipes or ingredients, purchase what you need and
+              receive your order at your doorstep within minutes.
+            </p>
+            <p className="thesis-punch">
+              <Clock size={20} /> We mean minutes.
+            </p>
+          </div>
+
+          <ol className="thesis-steps">
+            {[
+              { icon: <ChefHat size={22} />, title: 'Decide', desc: 'Get inspired on what to cook today' },
+              { icon: <ListChecks size={22} />, title: 'Select', desc: 'Pick a recipe or individual ingredients' },
+              { icon: <ShoppingBag size={22} />, title: 'Purchase', desc: 'Pay securely in a few taps' },
+              { icon: <Truck size={22} />, title: 'Receive', desc: 'Delivered to your doorstep in minutes' },
+            ].map((step, i) => (
+              <li key={step.title} className="thesis-step">
+                <div className="thesis-step-top">
+                  <span className="thesis-step-icon">{step.icon}</span>
+                  <span className="thesis-step-num">0{i + 1}</span>
+                </div>
+                <p className="thesis-step-title">{step.title}</p>
+                <p className="thesis-step-desc">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
