@@ -1,250 +1,232 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Loader2, CheckCircle } from 'lucide-react';
+import { Send, Mail, Phone, MapPin, Loader2, CheckCircle, AlertCircle, Clock } from 'lucide-react';
 import SEO from '../components/SEO';
-import { useNotification } from '../components/Notification';
+
+const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
+
+const SUBJECTS = [
+  'General enquiry',
+  'Order support',
+  'Become a vendor',
+  'Jara Corporate (B2B supply)',
+  'Partnership & investment',
+  'Other',
+];
+
+const CONTACT_METHODS = [
+  {
+    icon: <Phone size={20} />,
+    label: 'Call us',
+    lines: [
+      { text: '+234 904 551 0092', href: 'tel:+2349045510092' },
+      { text: '+234 808 888 4983', href: 'tel:+2348088884983' },
+    ],
+  },
+  {
+    icon: <Mail size={20} />,
+    label: 'Email us',
+    lines: [{ text: 'info@jaramarket.com', href: 'mailto:info@jaramarket.com' }],
+  },
+  {
+    icon: <MapPin size={20} />,
+    label: 'Visit our office',
+    lines: [{ text: '29 Nepa Line, Uyo, Akwa Ibom, Nigeria' }],
+  },
+];
 
 const Contact = () => {
-  const { addNotification } = useNotification();
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-    
-    // Simulating API call
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // In a real scenario, we would POST to an endpoint that sends the email
-      console.log('Form submitted to support@jaramarket.com.ng:', formData);
-      
-      setSubmitted(true);
-      addNotification('Message sent successfully!', 'success');
-    } catch (err) {
-      addNotification('Failed to send message. Please try again.', 'error');
-    } finally {
-      setLoading(false);
-    }
+    setError('');
+
+    // Submit form data to PHP API
+    fetch('https://jaramarket.com.ng/php/contact.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setLoading(false);
+        if (data.success) {
+          setSubmitted(true);
+          setFormData(EMPTY_FORM);
+        } else {
+          setError(data.message || 'Failed to send message. Please try again.');
+        }
+      })
+      .catch((err) => {
+        setLoading(false);
+        setError('Network error. Please check your connection and try again.');
+        console.error('Error:', err);
+      });
+  };
+
+  const handleReset = () => {
+    setSubmitted(false);
+    setError('');
+    setFormData(EMPTY_FORM);
   };
 
   return (
-    <div className="animate-fade" style={{ paddingTop: '120px', paddingBottom: '100px' }}>
-      <SEO 
-        title="Contact Us" 
-        description="Have questions? Get in touch with the JaraMarket support team. We're here to help." 
-      />
-      
-      <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <h1 style={{ marginBottom: '16px' }}>Get in <span className="gradient-text">Touch</span></h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '600px', margin: '0 auto' }}>
-            Have a question about our services or need help with an order? 
-            Our team is available to assist you.
+    <div className="contact-page animate-fade">
+      <SEO title="Contact Us" />
+
+      {/* Header */}
+      <section className="contact-hero">
+        <div className="container contact-hero-inner">
+          <span className="section-eyebrow">Contact Us</span>
+          <h1 className="contact-title">
+            We&apos;d love to <span className="gradient-text">hear from you.</span>
+          </h1>
+          <p className="contact-lead">
+            Questions about an order, becoming a vendor or partnering with JaraMarket? Send us a
+            message and our team will get back to you.
           </p>
         </div>
+      </section>
 
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
-          gap: '40px',
-          alignItems: 'start'
-        }}>
-          {/* Contact Information */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <div className="card glass" style={{ padding: '32px' }}>
-              <h3 style={{ marginBottom: '24px' }}>Contact Information</h3>
-              
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <ContactItem 
-                  icon={<Mail size={20} />} 
-                  label="Email Us" 
-                  value="support@jaramarket.com.ng" 
-                  href="mailto:support@jaramarket.com.ng"
-                />
-                <ContactItem 
-                  icon={<Phone size={20} />} 
-                  label="Call Us" 
-                  value="+234 (0) 800 JARAMKT" 
-                  href="tel:+234800000000"
-                />
-                <ContactItem 
-                  icon={<MapPin size={20} />} 
-                  label="Office" 
-                  value="Lagos, Nigeria" 
-                />
-              </div>
-
-              <div style={{ marginTop: '40px' }}>
-                <h4 style={{ marginBottom: '16px', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px' }}>Hours</h4>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '15px' }}>
-                  Monday - Friday: 9:00 AM - 6:00 PM<br />
-                  Saturday: 10:00 AM - 4:00 PM
-                </p>
-              </div>
+      {/* Form + details */}
+      <section className="container contact-body">
+        <div className="contact-form-card">
+          {submitted ? (
+            <div className="contact-success" role="status">
+              <span className="contact-success-icon"><CheckCircle size={32} /></span>
+              <h2>Message sent!</h2>
+              <p>Thank you for contacting us. Your message has been sent to our team.</p>
+              <button type="button" onClick={handleReset} className="btn-primary sec-btn">
+                Send another message
+              </button>
             </div>
-          </div>
+          ) : (
+            <>
+              <h2 className="contact-form-title">Send us a message</h2>
+              <p className="contact-form-sub">Fill in the form and we&apos;ll respond by email.</p>
 
-          {/* Contact Form */}
-          <div className="card glass" style={{ padding: '40px' }}>
-            {submitted ? (
-              <div style={{ textAlign: 'center', padding: '40px 0' }}>
-                <div style={{ 
-                  width: '80px', 
-                  height: '80px', 
-                  background: 'var(--primary-glow)', 
-                  borderRadius: '50%', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                  margin: '0 auto 24px',
-                  color: 'var(--primary)'
-                }}>
-                  <CheckCircle size={40} />
-                </div>
-                <h2 style={{ marginBottom: '16px' }}>Message Sent!</h2>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>
-                  Thank you for reaching out. We've received your message and will get back to you 
-                  at <strong>{formData.email}</strong> as soon as possible.
-                </p>
-                <button 
-                  onClick={() => setSubmitted(false)}
-                  className="btn-primary"
-                  style={{ padding: '12px 32px' }}
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <div className="grid-2-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <label style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-secondary)' }}>Full Name</label>
-                    <input 
-                      type="text" 
+              <form onSubmit={handleSubmit} className="contact-form">
+                <div className="contact-row">
+                  <div className="contact-field">
+                    <label htmlFor="c-name">Full name</label>
+                    <input
+                      id="c-name"
+                      type="text"
                       name="name"
-                      required
-                      placeholder="John Doe"
+                      placeholder="e.g. Ada Okon"
                       value={formData.name}
                       onChange={handleChange}
-                      style={inputStyle}
+                      autoComplete="name"
+                      required
                     />
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <label style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-secondary)' }}>Email Address</label>
-                    <input 
-                      type="email" 
+                  <div className="contact-field">
+                    <label htmlFor="c-email">Email address</label>
+                    <input
+                      id="c-email"
+                      type="email"
                       name="email"
-                      required
-                      placeholder="john@example.com"
+                      placeholder="you@example.com"
                       value={formData.email}
                       onChange={handleChange}
-                      style={inputStyle}
+                      autoComplete="email"
+                      required
                     />
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-secondary)' }}>Subject</label>
-                  <input 
-                    type="text" 
+                <div className="contact-field">
+                  <label htmlFor="c-subject">What&apos;s this about?</label>
+                  <select
+                    id="c-subject"
                     name="subject"
-                    required
-                    placeholder="How can we help?"
                     value={formData.subject}
                     onChange={handleChange}
-                    style={inputStyle}
-                  />
+                    required
+                  >
+                    <option value="" disabled>Choose a topic</option>
+                    {SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
+                  </select>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-secondary)' }}>Message</label>
-                  <textarea 
+                <div className="contact-field">
+                  <label htmlFor="c-message">Message</label>
+                  <textarea
+                    id="c-message"
                     name="message"
-                    required
-                    placeholder="Your message here..."
-                    rows="5"
+                    placeholder="Tell us how we can help…"
                     value={formData.message}
                     onChange={handleChange}
-                    style={{ ...inputStyle, resize: 'none', minHeight: '120px' }}
+                    rows={6}
+                    required
                   />
                 </div>
 
-                <button 
-                  type="submit" 
-                  className="btn-primary" 
-                  disabled={loading}
-                  style={{ 
-                    padding: '16px', 
-                    marginTop: '10px', 
-                    justifyContent: 'center',
-                    fontSize: '16px'
-                  }}
-                >
+                {error && (
+                  <p className="contact-error" role="alert">
+                    <AlertCircle size={18} /> {error}
+                  </p>
+                )}
+
+                <button type="submit" className="btn-primary contact-submit" disabled={loading}>
                   {loading ? (
-                    <Loader2 className="animate-spin" size={20} />
+                    <><Loader2 className="spin" size={20} /> Sending…</>
                   ) : (
-                    <>Send Message <Send size={18} /></>
+                    <>Send message <Send size={18} /></>
                   )}
                 </button>
               </form>
-            )}
-          </div>
+            </>
+          )}
         </div>
-      </div>
+
+        <aside className="contact-info">
+          {CONTACT_METHODS.map((m) => (
+            <div key={m.label} className="contact-method">
+              <span className="contact-method-icon">{m.icon}</span>
+              <div>
+                <p className="contact-method-label">{m.label}</p>
+                {m.lines.map((line) => (
+                  line.href
+                    ? <a key={line.text} href={line.href} className="contact-method-value">{line.text}</a>
+                    : <p key={line.text} className="contact-method-value">{line.text}</p>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div className="contact-note">
+            <Clock size={18} />
+            <p>We read every message and reply as soon as we can.</p>
+          </div>
+        </aside>
+      </section>
+
+      {/* Map */}
+      <section className="container contact-map-wrap">
+        <div className="contact-map">
+          <iframe
+            src="https://www.google.com/maps?q=29+Nepa+line+Uyo+Nigeria&output=embed&z=15"
+            width="100%"
+            height="380"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="JaraMarket office location"
+          />
+        </div>
+      </section>
     </div>
   );
-};
-
-const ContactItem = ({ icon, label, value, href }) => (
-  <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-    <div style={{ 
-      width: '44px', 
-      height: '44px', 
-      background: 'var(--bg-secondary)', 
-      borderRadius: '10px', 
-      display: 'flex', 
-      alignItems: 'center', 
-      justifyContent: 'center',
-      color: 'var(--primary)',
-      border: '1px solid var(--card-border)'
-    }}>
-      {icon}
-    </div>
-    <div>
-      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: '500', marginBottom: '2px' }}>{label}</p>
-      {href ? (
-        <a href={href} style={{ fontWeight: '600', color: 'var(--text-primary)', textDecoration: 'none' }}>{value}</a>
-      ) : (
-        <p style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{value}</p>
-      )}
-    </div>
-  </div>
-);
-
-const inputStyle = {
-  width: '100%',
-  padding: '14px 16px',
-  borderRadius: '12px',
-  border: '1px solid var(--card-border)',
-  background: 'var(--bg-secondary)',
-  color: 'var(--text-primary)',
-  fontSize: '16px',
-  outline: 'none',
-  transition: 'border-color 0.2s ease',
-  '&:focus': {
-    borderColor: 'var(--primary)'
-  }
 };
 
 export default Contact;
