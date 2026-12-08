@@ -25,3 +25,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# PHP mail script: dependencies are installed with composer; secrets stay on the server
+php/vendor/
