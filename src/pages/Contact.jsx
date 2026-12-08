@@ -3,6 +3,7 @@ import { Send, Mail, Phone, MapPin, Loader2, CheckCircle, AlertCircle, Clock } f
 import SEO from '../components/SEO';
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
+const CONTACT_EMAIL = 'info@jaramarket.com';
 
 const SUBJECTS = [
   'General enquiry',
@@ -25,7 +26,7 @@ const CONTACT_METHODS = [
   {
     icon: <Mail size={20} />,
     label: 'Email us',
-    lines: [{ text: 'info@jaramarket.com', href: 'mailto:info@jaramarket.com' }],
+    lines: [{ text: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }],
   },
   {
     icon: <MapPin size={20} />,
@@ -45,32 +46,44 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
     // Submit form data to PHP API
-    fetch('https://jaramarket.com.ng/php/contact.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setLoading(false);
-        if (data.success) {
-          setSubmitted(true);
-          setFormData(EMPTY_FORM);
-        } else {
-          setError(data.message || 'Failed to send message. Please try again.');
-        }
-      })
-      .catch((err) => {
-        setLoading(false);
-        setError('Network error. Please check your connection and try again.');
-        console.error('Error:', err);
+    let response;
+    try {
+      response = await fetch('https://jaramarket.com.ng/php/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
       });
+    } catch (err) {
+      // The request never reached the server
+      console.error('Contact form request failed:', err);
+      setLoading(false);
+      setError('Network error. Please check your connection and try again.');
+      return;
+    }
+
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      // The server answered with something other than JSON
+    }
+
+    setLoading(false);
+    if (response.ok && data?.success) {
+      setSubmitted(true);
+      setFormData(EMPTY_FORM);
+    } else if (data?.message) {
+      setError(data.message);
+    } else {
+      console.error('Contact form: unexpected response', response.status);
+      setError(`We couldn't send your message right now. Please try again later or email ${CONTACT_EMAIL}.`);
+    }
   };
 
   const handleReset = () => {
