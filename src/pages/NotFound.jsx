@@ -1,112 +1,66 @@
-import { Link, useLocation } from 'react-router-dom';
-import { Home, ArrowLeft } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Home, ArrowLeft, HelpCircle, LifeBuoy, Mail, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
+
+const HELPFUL_LINKS = [
+  { to: '/faq', icon: <HelpCircle size={20} />, title: 'FAQ', desc: 'Answers to common questions' },
+  { to: '/support', icon: <LifeBuoy size={20} />, title: 'Support Centre', desc: 'Get help with an order' },
+  { to: '/contact', icon: <Mail size={20} />, title: 'Contact us', desc: 'Send our team a message' },
+];
 
 const NotFound = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  // React Router stores its own history index; above 0 means there's a page to go back to
+  const canGoBack = typeof window !== 'undefined' && (window.history.state?.idx ?? 0) > 0;
 
   return (
-    <>
+    <div className="nf-page animate-fade">
       <SEO title="404 - Page Not Found" description="The page you're looking for doesn't exist." />
-      <style>{`
-        @keyframes floatDot {
-          0%, 100% { transform: translateY(0) scale(1); opacity: 0.15; }
-          50% { transform: translateY(-30px) scale(1.2); opacity: 0.3; }
-        }
-        .nf-dot { position: absolute; border-radius: 50%; animation: floatDot 6s ease-in-out infinite; }
-        .nf-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,159,0,0.3); }
-        .nf-btn-outline:hover { background: rgba(255,159,0,0.08); border-color: var(--primary); color: var(--primary); }
-      `}</style>
-      <div style={{
-        minHeight: 'calc(100vh - 80px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-        overflow: 'hidden',
-        padding: '60px 24px',
-      }}>
-        {/* Decorative floating dots */}
-        <div className="nf-dot" style={{ width: 300, height: 300, top: '10%', left: '-5%', background: 'var(--primary)', opacity: 0.06, animationDelay: '0s' }} />
-        <div className="nf-dot" style={{ width: 200, height: 200, bottom: '15%', right: '-3%', background: 'var(--secondary)', opacity: 0.06, animationDelay: '2s' }} />
-        <div className="nf-dot" style={{ width: 120, height: 120, top: '30%', right: '15%', background: 'var(--accent)', opacity: 0.05, animationDelay: '4s' }} />
 
-        <div style={{ textAlign: 'center', maxWidth: 560, position: 'relative', zIndex: 1 }}>
-          {/* Large 404 */}
-          <div style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: 'clamp(100px, 18vw, 160px)',
-            fontWeight: 800,
-            lineHeight: 1,
-            marginBottom: '16px',
-            background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
-            404
-          </div>
-
-          {/* Heading */}
-          <h1 style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: '28px',
-            fontWeight: 700,
-            color: 'var(--text-primary)',
-            marginBottom: '16px',
-          }}>
-            Page Not Found
-          </h1>
-
-          {/* Description */}
-          <p style={{
-            fontSize: '15px',
-            lineHeight: 1.7,
-            color: 'var(--text-secondary)',
-            maxWidth: 420,
-            margin: '0 auto 40px',
-          }}>
-            The page you're looking for doesn't exist or has been moved.
-            Check the URL or head back to the homepage.
+      <section className="nf-hero">
+        <div className="container nf-inner">
+          <p className="nf-code" aria-hidden="true">404</p>
+          <span className="section-eyebrow">Error 404</span>
+          <h1 className="nf-title">This page is off the menu.</h1>
+          <p className="nf-text">
+            The page you&apos;re looking for doesn&apos;t exist or has been moved. Check the address,
+            or use one of the links below.
+          </p>
+          <p className="nf-path">
+            <span>Requested page</span>
+            <code>{location.pathname}</code>
           </p>
 
-          {/* Buttons */}
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/" className="nf-btn-primary btn-primary" style={{
-              padding: '14px 32px',
-              borderRadius: '12px',
-              fontWeight: 600,
-              fontSize: '14px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              textDecoration: 'none',
-              transition: 'all 0.3s cubic-bezier(0.4,0,0.2,1)',
-            }}>
-              <Home size={18} /> Go Home
+          <div className="nf-actions">
+            <Link to="/" className="btn-primary sec-btn">
+              <Home size={18} /> Back to home
             </Link>
-            {location.state?.from?.pathname && location.state.from.pathname !== '/' && (
-              <Link to={location.state.from.pathname} className="nf-btn-outline" style={{
-                padding: '14px 32px',
-                borderRadius: '12px',
-                fontWeight: 600,
-                fontSize: '14px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                textDecoration: 'none',
-                border: '1px solid var(--card-border)',
-                color: 'var(--text-primary)',
-                background: 'var(--card-bg)',
-                transition: 'all 0.3s cubic-bezier(0.4,0,0.2,1)',
-              }}>
-                <ArrowLeft size={18} /> Go Back
-              </Link>
+            {canGoBack && (
+              <button type="button" className="nf-btn-ghost" onClick={() => navigate(-1)}>
+                <ArrowLeft size={18} /> Go back
+              </button>
             )}
           </div>
+
+          <div className="nf-links">
+            <p className="nf-links-label">Maybe one of these will help</p>
+            <div className="nf-links-grid">
+              {HELPFUL_LINKS.map((l) => (
+                <Link key={l.to} to={l.to} className="nf-link">
+                  <span className="nf-link-icon">{l.icon}</span>
+                  <span className="nf-link-text">
+                    <strong>{l.title}</strong>
+                    <small>{l.desc}</small>
+                  </span>
+                  <ArrowRight size={16} className="nf-link-arrow" />
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </>
+      </section>
+    </div>
   );
 };
 
