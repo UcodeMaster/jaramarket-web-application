@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight, Award, Brain, Briefcase, Building, Calendar, CheckCircle, ChefHat,
   Clock, CreditCard, Factory, Globe as GlobeIcon, Home as HomeIcon, Layers,
-  ListChecks, Package, PieChart, School, Shield, ShoppingBag, Smartphone, Target,
-  TrendingUp, Truck, Users, Utensils, Zap as ZapIcon
+  ListChecks, Package, PieChart, School, Shield, ShoppingBag, Target,
+  TrendingUp, Truck, Users, Utensils
 } from 'lucide-react';
 import SEO from '../components/SEO';
 
@@ -236,56 +236,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ── Vendor Network ── */}
-      <section className="vendors">
-        <div className="container vendors-grid">
-          <div>
-            <span className="section-eyebrow">For Vendors</span>
-            <h2 className="sec-title">
-              Every vendor, a <span className="gradient-text">fulfilment partner.</span>
-            </h2>
-            <p className="sec-lead">
-              JaraMarket transforms traditional market vendors into digital fulfilment partners,
-              providing the technology, tools and infrastructure to scale their business while
-              ensuring reliable supply for our customers.
-            </p>
-            <ul className="check-list">
-              {[
-                'Digital onboarding of market vendors',
-                'Dedicated Jara Vendor devices',
-                'Real-time order acceptance & tracking',
-                'Performance monitoring & analytics',
-                'Complete transaction & sales records',
-                'Automated payment & settlement',
-              ].map((text) => (
-                <li key={text}><CheckCircle size={18} />{text}</li>
-              ))}
-            </ul>
-            <Link to="/contact" className="btn-primary sec-btn">
-              Become a Vendor <ArrowRight size={18} />
-            </Link>
-          </div>
-
-          <div className="vendors-panel">
-            <p className="vendors-panel-label">Vendor toolkit</p>
-            <div className="vendors-stats">
-              {[
-                { icon: <Users size={22} />, value: '10,000+', label: 'Vendors targeted for onboarding' },
-                { icon: <Smartphone size={22} />, value: '1 device', label: 'Dedicated per vendor' },
-                { icon: <ZapIcon size={22} />, value: 'Real-time', label: 'Instant order acceptance' },
-                { icon: <CreditCard size={22} />, value: 'Daily', label: 'Automated payouts' },
-              ].map((s) => (
-                <div key={s.label} className="vendors-stat">
-                  <span className="vendors-stat-icon">{s.icon}</span>
-                  <p className="vendors-stat-value">{s.value}</p>
-                  <p className="vendors-stat-label">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── Jara Corporate ── */}
       <section className="corporate">
         <div className="container">
@@ -334,7 +284,10 @@ const Home = () => {
       <section className="predictor">
         <div className="container predictor-grid">
           <div>
-            <span className="section-eyebrow">Meal Predictor</span>
+            <div className="predictor-badges">
+              <span className="section-eyebrow">Meal Predictor</span>
+              <span className="soon-badge"><span className="soon-dot" />Coming soon</span>
+            </div>
             <h2 className="sec-title">
               Eat well, <span className="gradient-text">planned for you.</span>
             </h2>
@@ -406,13 +359,12 @@ const Home = () => {
       <section className="moat">
         <div className="container moat-grid">
           <div>
-            <span className="section-eyebrow">Our Positioning</span>
             <h2 className="sec-title">
-              Hard to copy alone. <span className="gradient-text">Nearly impossible together.</span>
+              Our <span className="gradient-text">Investment Positioning</span>
             </h2>
             <p className="sec-lead">
-              JaraMarket&apos;s defensibility comes from combining four infrastructure layers,
-              each difficult to replicate on its own.
+              JaraMarket&apos;s defensibility comes from the unique combination of four infrastructure
+              layers.
             </p>
 
             <ol className="moat-layers">
