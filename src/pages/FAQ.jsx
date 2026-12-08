@@ -40,7 +40,7 @@ const FAQS = [
   {
     category: 'delivery',
     question: 'How long does delivery take?',
-    answer: 'Standard delivery typically takes 2-4 hours after order confirmation, depending on your location and order complexity. We also offer scheduled delivery options for added convenience. Express delivery is available in select areas for urgent needs.',
+    answer: 'Your ingredients can be delivered to your doorstep in as little as 50 minutes after order confirmation. Exact timing depends on your location and the size of your order. We also offer scheduled delivery options for added convenience.',
   },
   {
     category: 'delivery',
@@ -65,7 +65,7 @@ const FAQS = [
   {
     category: 'more',
     question: 'Do you offer meal planning services?',
-    answer: 'Yes! We provide personalized meal planning services based on your dietary preferences, health goals, and taste preferences. Our smart algorithms suggest balanced meal plans and generate shopping lists for you to order ingredients directly through our platform.',
+    answer: 'Not yet, but it is coming soon! Meal Predictor, our AI-powered meal planning service, will create personalized meal plans based on your dietary preferences, health goals, and taste preferences, and generate shopping lists so you can order the ingredients directly through our platform.',
   },
   {
     category: 'more',
