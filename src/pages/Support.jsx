@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Mail, Phone, HelpCircle, Send, CheckCircle, ArrowRight,
-  Truck, CreditCard, Users, BookOpen, Clock,
+  Truck, CreditCard, Users, BookOpen, Clock, Loader2, AlertCircle,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 
-const SUPPORT_EMAIL = 'support@jaramarket.com';
-const EMPTY_FORM = { topic: '', order: '', subject: '', message: '' };
+const SUPPORT_EMAIL = 'support@jaramarket.com.ng';
+const SEND_URL = 'https://jaramarket.com.ng/php/contact.php';
+const EMPTY_FORM = { name: '', email: '', topic: '', order: '', subject: '', message: '' };
 
 const QUICK_HELP = [
   {
@@ -45,27 +46,51 @@ const TICKET_TOPICS = ['Order issue', 'Delivery', 'Payment or refund', 'Account 
 const Support = () => {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError('');
 
-    // Compose the request in the visitor's own email app
-    const subject = `[${formData.topic}] ${formData.subject}`;
-    const body = [
-      `Topic: ${formData.topic}`,
-      formData.order ? `Order number: ${formData.order}` : null,
-      '',
-      formData.message,
-    ].filter((line) => line !== null).join('\n');
+    let response;
+    try {
+      response = await fetch(SEND_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'support', ...formData }),
+      });
+    } catch (err) {
+      // The request never reached the server
+      console.error('Support request failed:', err);
+      setLoading(false);
+      setError('Network error. Please check your connection and try again.');
+      return;
+    }
 
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
-    setFormData(EMPTY_FORM);
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      // The server answered with something other than JSON
+    }
+
+    setLoading(false);
+    if (response.ok && data?.success) {
+      setSubmitted(true);
+      setFormData(EMPTY_FORM);
+    } else if (data?.message) {
+      setError(data.message);
+    } else {
+      console.error('Support request: unexpected response', response.status);
+      setError(`We couldn't send your request right now. Please try again later or email ${SUPPORT_EMAIL}.`);
+    }
   };
 
   return (
@@ -129,11 +154,10 @@ const Support = () => {
           {submitted ? (
             <div className="support-success" role="status">
               <span className="support-success-icon"><CheckCircle size={32} /></span>
-              <h2>Your email is ready to send</h2>
+              <h2>Request received</h2>
               <p>
-                We&apos;ve opened your email app with your request filled in. Press send there and
-                our team will reply by email. If nothing opened, write to us at{' '}
-                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+                Thank you. Your request has been sent to our support team, and we&apos;ll reply
+                to the email address you gave us.
               </p>
               <button type="button" onClick={() => setSubmitted(false)} className="btn-primary sec-btn">
                 Start another request
@@ -143,9 +167,19 @@ const Support = () => {
             <>
               <h2 className="support-h2">Submit a request</h2>
               <p className="support-form-sub">
-                Tell us what&apos;s wrong and we&apos;ll prepare an email to our support team for you.
+                Tell us what&apos;s wrong and our support team will reply by email.
               </p>
               <form onSubmit={handleSubmit} className="support-form">
+                <div className="support-row">
+                  <div className="contact-field">
+                    <label htmlFor="s-name">Full name</label>
+                    <input id="s-name" name="name" type="text" placeholder="e.g. Ada Okon" value={formData.name} onChange={handleChange} autoComplete="name" required />
+                  </div>
+                  <div className="contact-field">
+                    <label htmlFor="s-email">Email address</label>
+                    <input id="s-email" name="email" type="email" placeholder="you@example.com" value={formData.email} onChange={handleChange} autoComplete="email" required />
+                  </div>
+                </div>
                 <div className="support-row">
                   <div className="contact-field">
                     <label htmlFor="s-topic">Topic</label>
@@ -167,8 +201,17 @@ const Support = () => {
                   <label htmlFor="s-message">Describe the issue</label>
                   <textarea id="s-message" name="message" rows={6} placeholder="Please include as much detail as you can…" value={formData.message} onChange={handleChange} required />
                 </div>
-                <button type="submit" className="btn-primary contact-submit">
-                  Continue in email <Send size={18} />
+                {error && (
+                  <p className="contact-error" role="alert">
+                    <AlertCircle size={18} /> {error}
+                  </p>
+                )}
+                <button type="submit" className="btn-primary contact-submit" disabled={loading}>
+                  {loading ? (
+                    <><Loader2 className="spin" size={20} /> Sending…</>
+                  ) : (
+                    <>Send request <Send size={18} /></>
+                  )}
                 </button>
               </form>
             </>

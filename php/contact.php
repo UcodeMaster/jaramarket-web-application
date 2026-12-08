@@ -39,31 +39,69 @@ if (!is_array($data)) {
     respond(400, false, 'Invalid request.');
 }
 
-// Validate required fields and lengths
-$limits = ['name' => 100, 'email' => 254, 'subject' => 150, 'message' => 5000];
-$clean = [];
-foreach ($limits as $field => $max) {
-    $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : '';
-    if ($value === '') {
-        respond(400, false, "Please fill in the $field field.");
-    }
-    if (mb_strlen($value) > $max) {
-        respond(400, false, "The $field field is too long (maximum $max characters).");
-    }
-    $clean[$field] = $value;
+// Which form sent this: the Contact page (default) or the Support page
+$type = ($data['type'] ?? 'contact') === 'support' ? 'support' : 'contact';
+
+// Field => [label, max length, required]
+$fields = [
+    'name'    => ['Name', 100, true],
+    'email'   => ['Email', 254, true],
+    'subject' => ['Subject', 150, true],
+    'message' => ['Message', 5000, true],
+];
+if ($type === 'support') {
+    $fields = [
+        'name'    => $fields['name'],
+        'email'   => $fields['email'],
+        'topic'   => ['Topic', 60, true],
+        'order'   => ['Order number', 60, false],
+        'subject' => $fields['subject'],
+        'message' => $fields['message'],
+    ];
 }
 
-// Single-line fields must not contain line breaks (they end up in email headers)
-foreach (['name', 'email', 'subject'] as $field) {
-    $clean[$field] = preg_replace('/[\r\n]+/', ' ', $clean[$field]);
+// Validate required fields and lengths
+$clean = [];
+foreach ($fields as $field => [$label, $max, $required]) {
+    $value = isset($data[$field]) && is_string($data[$field]) ? trim($data[$field]) : '';
+    if ($value === '' && $required) {
+        respond(400, false, 'Please fill in the ' . strtolower($label) . ' field.');
+    }
+    if (mb_strlen($value) > $max) {
+        respond(400, false, "The " . strtolower($label) . " field is too long (maximum $max characters).");
+    }
+    // Only the message may span several lines; the rest can end up in email headers
+    if ($field !== 'message') {
+        $value = preg_replace('/[\r\n]+/', ' ', $value);
+    }
+    $clean[$field] = $value;
 }
 
 if (!filter_var($clean['email'], FILTER_VALIDATE_EMAIL)) {
     respond(400, false, 'Please enter a valid email address.');
 }
 
-// Escaped copies for the HTML body
-$h = array_map(fn ($v) => htmlspecialchars($v, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $clean);
+if ($type === 'support') {
+    $recipient = $env['SUPPORT_EMAIL'] ?? 'support@jaramarket.com.ng';
+    $heading   = 'New Support Request';
+    $subject   = "Support Request [{$clean['topic']}]: {$clean['subject']}";
+} else {
+    $recipient = $env['RECIPIENT_EMAIL'] ?? 'info@jaramarket.com';
+    $heading   = 'New Contact Form Submission';
+    $subject   = 'Contact Form Submission: ' . $clean['subject'];
+}
+
+// Build the email body: one line per filled-in field, message last
+$htmlRows = '';
+$textRows = '';
+foreach ($fields as $field => [$label]) {
+    if ($field === 'message' || $clean[$field] === '') {
+        continue;
+    }
+    $htmlRows .= '<p><strong>' . $label . ':</strong> ' . htmlspecialchars($clean[$field], ENT_QUOTES | ENT_HTML5, 'UTF-8') . "</p>\n";
+    $textRows .= "$label: {$clean[$field]}\n";
+}
+$htmlMessage = nl2br(htmlspecialchars($clean['message'], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
 $mail = new PHPMailer(true);
 
@@ -87,22 +125,16 @@ try {
     // Send from our own mailbox; replies go to the visitor
     $mail->setFrom($env['SMTP_USERNAME'], 'JaraMarket Website');
     $mail->addReplyTo($clean['email'], $clean['name']);
-    $mail->addAddress($env['RECIPIENT_EMAIL'] ?? 'info@jaramarket.com');
+    $mail->addAddress($recipient);
 
     // Content
     $mail->isHTML(true);
-    $mail->Subject = 'Contact Form Submission: ' . $clean['subject'];
-    $mail->Body    = "
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> {$h['name']}</p>
-        <p><strong>Email:</strong> {$h['email']}</p>
-        <p><strong>Subject:</strong> {$h['subject']}</p>
-        <p><strong>Message:</strong><br>" . nl2br($h['message']) . "</p>
-    ";
-    $mail->AltBody = "New Contact Form Submission:\n\nName: {$clean['name']}\nEmail: {$clean['email']}\nSubject: {$clean['subject']}\n\nMessage:\n{$clean['message']}";
+    $mail->Subject = $subject;
+    $mail->Body    = "<h2>$heading</h2>\n$htmlRows<p><strong>Message:</strong><br>$htmlMessage</p>";
+    $mail->AltBody = "$heading:\n\n{$textRows}\nMessage:\n{$clean['message']}";
 
     $mail->send();
-    error_log('contact.php: accepted by ' . $mail->Host . ' for ' . implode(', ', array_keys($mail->getAllRecipientAddresses())) . ', Message-ID ' . $mail->getLastMessageID());
+    error_log("contact.php: $type message accepted by " . $mail->Host . ' for ' . implode(', ', array_keys($mail->getAllRecipientAddresses())) . ', Message-ID ' . $mail->getLastMessageID());
     respond(200, true, 'Message sent successfully');
 } catch (Exception $e) {
     // Keep mail server details in the server log, not in the visitor's browser
