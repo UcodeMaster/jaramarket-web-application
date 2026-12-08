@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Plus, Mail, Phone, MessageSquare, X } from 'lucide-react';
 import SEO from '../components/SEO';
 
@@ -75,9 +75,15 @@ const FAQS = [
 ];
 
 const FAQ = () => {
-  const [category, setCategory] = useState('all');
+  const [searchParams] = useSearchParams();
+  const initialTopic = searchParams.get('topic');
+  const [category, setCategory] = useState(
+    CATEGORIES.some((c) => c.id === initialTopic) ? initialTopic : 'all',
+  );
   const [query, setQuery] = useState('');
-  const [openQuestion, setOpenQuestion] = useState(FAQS[0].question);
+  const [openQuestion, setOpenQuestion] = useState(
+    (FAQS.find((f) => category === 'all' || f.category === category) || FAQS[0]).question,
+  );
 
   const counts = useMemo(() => {
     const c = { all: FAQS.length };
