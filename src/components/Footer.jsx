@@ -110,7 +110,7 @@ const Footer = () => {
             <ul className="footer-contact">
               <li>
                 <Mail size={16} />
-                <a href="mailto:info@jaramarket.com">info@jaramarket.com</a>
+                <a href="mailto:info@jaramarket.com.ng">info@jaramarket.com.ng</a>
               </li>
               <li>
                 <Phone size={16} />

@@ -3,7 +3,7 @@ import { Send, Mail, Phone, MapPin, Loader2, CheckCircle, AlertCircle, Clock } f
 import SEO from '../components/SEO';
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
-const CONTACT_EMAIL = 'info@jaramarket.com';
+const CONTACT_EMAIL = 'info@jaramarket.com.ng';
 
 const SUBJECTS = [
   'General enquiry',
