@@ -485,7 +485,7 @@ const FAQ = () => {
             </p>
           </div>
           <div className="faq-support-actions">
-            <a href="mailto:support@jaramarket.com" className="btn-primary sec-btn">
+            <a href="mailto:support@jaramarket.com.ng" className="btn-primary sec-btn">
               <Mail size={18} /> Email Support
             </a>
             <a href="tel:+2349045510092" className="faq-support-ghost">
