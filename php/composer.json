@@ -1,0 +1,12 @@
+{
+    "name": "user/php",
+    "authors": [
+        {
+            "name": "JaraMarket Developer",
+            "email": "dev@jaramarket.com"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "^7.1"
+    }
+}

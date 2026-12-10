@@ -1,421 +1,432 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ShoppingBag, Store, ShieldCheck, Zap, ArrowRight,
-  Leaf, Truck, Wallet, ChefHat, Heart, Globe, Loader2
+  ArrowRight, Award, Brain, Briefcase, Building, Calendar, CheckCircle, ChefHat,
+  Clock, CreditCard, Factory, Globe as GlobeIcon, Home as HomeIcon, Layers,
+  ListChecks, Package, PieChart, School, Shield, ShoppingBag, Target,
+  TrendingUp, Truck, Users, Utensils
 } from 'lucide-react';
 import SEO from '../components/SEO';
-import { getCategories } from '../api/categories';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://jara-market-laravel-backend-production.up.railway.app';
-// Strip /api if present for storage paths
-const STORAGE_BASE_URL = API_BASE_URL.replace(/\/api$/, '');
 
 const Home = () => {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // iOS detection - computed during render (client-side only)
+  const isIOS = typeof navigator !== 'undefined'
+    ? /iPad|iPhone|iPod/.test(navigator.userAgent || navigator.vendor || window.opera) && !window.MSStream
+    : false;
 
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const response = await getCategories();
-        setCategories(response.data || []);
-      } catch (error) {
-        console.error('Error fetching categories:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchCategories();
-  }, []);
+  const heroSteps = ["Discover recipes", "Get ingredients", "Delivered in 50 min"];
 
   return (
     <div className="animate-fade">
       <SEO
         title="Home"
-        description="JaraMarket — Nigeria's recipe-first grocery marketplace. Select your meal, we source the freshest ingredients from trusted local vendors and deliver to your door."
+        description="JaraMarket — Organizing Africa's fragmented food supply market through technology, vendor networks, and logistics intelligence. Connecting consumers with ingredient vendors, empowering local markets, and building the future of food commerce."
       />
 
       {/* ── Hero ── */}
-      <section className="section-padding" style={{
-        paddingTop: '160px',
-        background: 'radial-gradient(circle at top right, var(--primary-glow), transparent 40%)',
-        textAlign: 'center'
-      }}>
-        <div className="container">
-          <span style={{
-            background: 'var(--primary-glow)',
-            color: 'var(--primary)',
-            padding: '8px 20px',
-            borderRadius: '20px',
-            fontSize: '14px',
-            fontWeight: '600',
-            marginBottom: '24px',
-            display: 'inline-block'
-          }}>
-            Nigeria's Recipe-First Grocery Marketplace
-          </span>
+      <section className="hero">
+        <div className="hero-bg" aria-hidden="true" />
 
-          <h1 style={{ fontSize: 'clamp(40px, 8vw, 72px)', lineHeight: '1.1', marginBottom: '24px' }}>
-            From Recipe to <span className="gradient-text">Doorstep</span> <br />
-            — Fresh, Fast & Cultural
-          </h1>
+        <div className="container hero-inner">
+          <div className="hero-grid">
+            {/* Left: copy */}
+            <div className="hero-copy">
+              <span className="hero-eyebrow">
+                <span className="hero-eyebrow-dot" />
+                Recipes · Ingredients · Delivery
+              </span>
 
-          <p style={{
-            fontSize: '20px',
-            color: 'var(--text-secondary)',
-            maxWidth: '640px',
-            margin: '0 auto 40px',
-            lineHeight: '1.7'
-          }}>
-            Choose your favourite African or continental meal, and we'll source the freshest
-            ingredients from trusted local vendors — packaged hygienically and delivered right to you.
-          </p>
+              <h1 className="hero-title">
+                You want to prepare something delicious, but you don&apos;t even know where to start.
+                <span className="hero-title-sub">
+                  And the thought of going to the market? <span className="hero-title-accent">Exhausting!</span>
+                </span>
+              </h1>
 
-          <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/register" className="btn-primary" style={{ padding: '16px 32px', fontSize: '18px' }}>
-              Get Started <ArrowRight size={20} />
-            </Link>
-            <Link to="/marketplace" className="glass" style={{
-              padding: '16px 32px',
-              borderRadius: '12px',
-              fontWeight: '600',
-              fontSize: '18px',
-              display: 'flex',
-              alignItems: 'center'
-            }}>
-              Browse Market
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Philosophy Quote ── */}
-      <section style={{
-        padding: '70px 0',
-        background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)',
-        textAlign: 'center'
-      }}>
-        <div className="container">
-          <p style={{
-            fontSize: 'clamp(22px, 4vw, 36px)',
-            fontWeight: '700',
-            color: '#fff',
-            fontStyle: 'italic',
-            maxWidth: '800px',
-            margin: '0 auto',
-            lineHeight: '1.5'
-          }}>
-            "Food is not just fuel — it's culture, health, and community."
-          </p>
-          <p style={{ color: 'rgba(255,255,255,0.75)', marginTop: '16px', fontWeight: '500' }}>
-            — The JaraMarket Philosophy
-          </p>
-        </div>
-      </section>
-
-      {/* ── Core Features ── */}
-      <section style={{ padding: '100px 0' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 44px)', marginBottom: '16px' }}>
-              Everything You Need to Eat <span className="gradient-text">Better</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '18px', maxWidth: '560px', margin: '0 auto' }}>
-              JaraMarket combines recipes, vendors, logistics, and payments into one seamless experience.
-            </p>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '32px'
-          }}>
-            <FeatureCard
-              icon={<ChefHat size={24} />}
-              title="Recipe-Based Shopping"
-              desc="Select a meal, we build the shopping list. Ingredient sourcing made intelligent."
-            />
-            <FeatureCard
-              icon={<Globe size={24} />}
-              title="African & Continental Meals"
-              desc="From jollof rice to continental salads — hundreds of authentic meal categories."
-            />
-            <FeatureCard
-              icon={<Heart size={24} />}
-              title="Smart Health Prediction"
-              desc="Personalised, health-conscious meal suggestions powered by smart algorithms."
-            />
-            <FeatureCard
-              icon={<Store size={24} />}
-              title="Verified Local Vendors"
-              desc="We digitize and partner with trusted neighbourhood markets and food vendors."
-            />
-            <FeatureCard
-              icon={<Truck size={24} />}
-              title="Ryda Dispatch Delivery"
-              desc="Doorstep ingredient delivery powered by our integrated Ryda logistics network."
-            />
-            <FeatureCard
-              icon={<Wallet size={24} />}
-              title="Wallet & Payments"
-              desc="Seamless, secure payments with a built-in wallet ecosystem for every transaction."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Stats ── */}
-      <section style={{
-        padding: '60px 0',
-        borderTop: '1px solid var(--card-border)',
-        borderBottom: '1px solid var(--card-border)'
-      }}>
-        <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '40px' }}>
-            <StatItem value="150+" label="Local Vendors" />
-            <StatItem value="12k+" label="Happy Customers" />
-            <StatItem value="45k+" label="Orders Delivered" />
-            <StatItem value="4.9/5" label="Average Rating" />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Meal Categories ── */}
-      <section style={{ padding: '100px 0', background: 'var(--bg-secondary)' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 44px)', marginBottom: '16px' }}>
-              Explore Our <span className="gradient-text">Meal Categories</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '18px' }}>
-              From hearty tribal soups to modern keto options — we've got every taste covered.
-            </p>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-            gap: '24px'
-          }}>
-            {loading ? (
-              <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'center', padding: '40px 0' }}>
-                <Loader2 className="animate-spin" size={40} color="var(--primary)" />
-              </div>
-            ) : (
-              categories.map((cat) => (
-                <CategoryCard 
-                  key={cat.id} 
-                  name={cat.name} 
-                  image={cat.image ? `${STORAGE_BASE_URL}/storage/${cat.image}` : null} 
-                />
-              ))
-            )}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '48px' }}>
-            <Link to="/marketplace" className="btn-primary" style={{ padding: '14px 36px', fontSize: '17px' }}>
-              See All Meals <ArrowRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Why JaraMarket ── */}
-      <section className="section-padding">
-        <div className="container">
-          <div className="responsive-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '80px',
-            alignItems: 'center'
-          }}>
-            <div>
-              <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', marginBottom: '20px' }}>
-                Why JaraMarket is <span className="gradient-text">Different</span>
-              </h2>
-              <p style={{
-                fontSize: '17px',
-                color: 'var(--text-secondary)',
-                marginBottom: '32px',
-                lineHeight: '1.7'
-              }}>
-                Unlike typical food delivery apps, JaraMarket specialises in <strong>ingredient sourcing</strong> — 
-                giving you the flexibility to cook fresh, eat healthy, and stay connected to your culinary roots.
+              <p className="hero-lead">
+                <strong>Switch to JaraMarket.</strong> Discover what to cook, get your recipe
+                ingredients and have them delivered to your doorstep in as little as 50 minutes.
               </p>
-              <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
-                <CheckItem text="Recipe-first ordering — not just ready-made meals" />
-                <CheckItem text="Personalized recipe experiences tailored to you" />
-                <CheckItem text="Health-based meal recommendations" />
-                <CheckItem text="Vendor ecosystem that empowers local markets" />
-                <CheckItem text="African traditional meals, not just fast food" />
-              </ul>
-              <Link to="/register" className="btn-primary" style={{ padding: '14px 30px' }}>
-                Join JaraMarket <ArrowRight size={18} />
-              </Link>
+
+              <p className="hero-tagline">Take a rest while we do the rest.</p>
+
+              <div className="hero-ctas">
+                <a
+                  href={isIOS
+                    ? 'https://apps.apple.com/ng/iphone/search?term=jaramarket'
+                    : 'https://play.google.com/store/apps/details?id=com.jaramarket.customer'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary hero-btn"
+                >
+                  Start Your Order
+                  <ArrowRight size={18} />
+                </a>
+                <Link to="/faq" className="hero-btn-secondary">
+                  How It Works
+                </Link>
+              </div>
+
+              <ol className="hero-steps">
+                {heroSteps.map((step, i) => (
+                  <li key={step}>
+                    <span className="hero-step-num">{i + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '20px'
-            }}>
-              {[
-                { icon: <ChefHat size={28} />, label: 'Recipe Intelligence' },
-                { icon: <Truck size={28} />, label: 'Logistics Network' },
-                { icon: <Leaf size={28} />, label: 'Healthy Eating' },
-                { icon: <Store size={28} />, label: 'Vendor Digitization' },
-              ].map(({ icon, label }) => (
-                <div key={label} className="card glass" style={{ textAlign: 'center', padding: '32px 20px' }}>
-                  <div style={{
-                    width: '56px',
-                    height: '56px',
-                    background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-                    borderRadius: '16px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--btn-text)',
-                    margin: '0 auto 16px'
-                  }}>
-                    {icon}
+            {/* Right: product preview */}
+            <div className="hero-visual" aria-hidden="true">
+              <div className="hero-card">
+                <div className="hero-card-head">
+                  <div>
+                    <p className="hero-card-label">Tonight&apos;s recipe</p>
+                    <p className="hero-card-title">Party Jollof Rice</p>
                   </div>
-                  <p style={{ fontWeight: '600', fontSize: '15px' }}>{label}</p>
+                  <span className="hero-card-badge">
+                    <Utensils size={14} /> Serves 4
+                  </span>
                 </div>
-              ))}
+
+                <ul className="hero-ingredients">
+                  {['Long-grain rice', 'Fresh tomatoes & tatashe', 'Scotch bonnet peppers', 'Onions & seasoning', 'Chicken (1kg)'].map((item) => (
+                    <li key={item}>
+                      <CheckCircle size={18} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="hero-eta">
+                  <div className="hero-eta-row">
+                    <span className="hero-eta-icon"><Truck size={18} /></span>
+                    <div style={{ flex: 1 }}>
+                      <p className="hero-eta-title">On its way to you</p>
+                      <p className="hero-eta-sub">From a verified vendor near you</p>
+                    </div>
+                    <span className="hero-eta-time">≤ 50 min</span>
+                  </div>
+                  <div className="hero-progress"><span /></div>
+                </div>
+              </div>
+
+              <div className="hero-float hero-float-top">
+                <Shield size={16} /> Vendor verified
+              </div>
+              <div className="hero-float hero-float-bottom">
+                <CreditCard size={16} /> One-tap checkout
+              </div>
             </div>
           </div>
+
+          {/* Value strip */}
+          <div className="hero-features">
+            {[
+              { icon: <Truck size={20} />, title: 'Doorstep Delivery', desc: 'Fresh ingredients in under 50 minutes' },
+              { icon: <Package size={20} />, title: 'Recipe Intelligence', desc: 'Curated recipes with ingredient kits' },
+              { icon: <Shield size={20} />, title: 'Vendor Verified', desc: 'Every vendor vetted for quality' },
+              { icon: <CreditCard size={20} />, title: 'Seamless Checkout', desc: 'Multiple payment options' },
+            ].map((item) => (
+              <div key={item.title} className="hero-feature">
+                <span className="hero-feature-icon">{item.icon}</span>
+                <div>
+                  <p className="hero-feature-title">{item.title}</p>
+                  <p className="hero-feature-desc">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Core Thesis ── */}
+      <section className="thesis">
+        <div className="container">
+          <div className="thesis-head">
+            <span className="thesis-eyebrow">What is JaraMarket</span>
+            <p className="thesis-statement">
+              A technology-enabled <span className="thesis-hl">recipe and ingredient marketplace</span> that
+              helps you decide what to cook, select recipes or ingredients, purchase what you need and
+              receive your order at your doorstep within minutes.
+            </p>
+            <p className="thesis-punch">
+              <Clock size={20} /> We mean minutes.
+            </p>
+          </div>
+
+          <ol className="thesis-steps">
+            {[
+              { icon: <ChefHat size={22} />, title: 'Decide', desc: 'Get inspired on what to cook today' },
+              { icon: <ListChecks size={22} />, title: 'Select', desc: 'Pick a recipe or individual ingredients' },
+              { icon: <ShoppingBag size={22} />, title: 'Purchase', desc: 'Pay securely in a few taps' },
+              { icon: <Truck size={22} />, title: 'Receive', desc: 'Delivered to your doorstep in minutes' },
+            ].map((step, i) => (
+              <li key={step.title} className="thesis-step">
+                <div className="thesis-step-top">
+                  <span className="thesis-step-icon">{step.icon}</span>
+                  <span className="thesis-step-num">0{i + 1}</span>
+                </div>
+                <p className="thesis-step-title">{step.title}</p>
+                <p className="thesis-step-desc">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Platform Model ── */}
+      <section className="platform">
+        <div className="container">
+          <div className="sec-head">
+            <div>
+              <span className="section-eyebrow">The Platform Model</span>
+              <h2 className="sec-title">
+                Four pillars. <span className="gradient-text">One food supply infrastructure.</span>
+              </h2>
+            </div>
+            <p className="sec-intro">
+              JaraMarket operates at the intersection of four pillars, each reinforcing the others
+              to create a defensible, scalable food supply infrastructure.
+            </p>
+          </div>
+
+          <div className="platform-grid">
+            {[
+              {
+                icon: <Layers size={24} />,
+                title: 'Digital Commerce',
+                desc: 'Consumer-facing marketplace for recipe-based ingredient ordering, built for recurring engagement.',
+                points: ['Recipe-based ordering', 'Seamless checkout', 'Service fees'],
+              },
+              {
+                icon: <Users size={24} />,
+                title: 'Vendor Infrastructure',
+                desc: 'Digital onboarding of traditional market vendors, giving them the tools to fulfil orders reliably.',
+                points: ['Dedicated devices', 'Order management', 'Automated settlement'],
+              },
+              {
+                icon: <Package size={24} />,
+                title: 'Procurement Technology',
+                desc: 'Efficient sourcing at scale through data and direct supplier integration.',
+                points: ['Smart ingredient matching', 'Inventory visibility', 'Demand forecasting'],
+              },
+              {
+                icon: <Truck size={24} />,
+                title: 'Logistics Intelligence',
+                desc: 'The Ryda Dispatch network coordinates every order from market stall to doorstep.',
+                points: ['Route optimisation', 'Real-time tracking', 'Multi-vendor consolidation'],
+              },
+            ].map((pillar, i) => (
+              <article key={pillar.title} className="platform-card">
+                <div className="platform-card-top">
+                  <span className="platform-card-icon">{pillar.icon}</span>
+                  <span className="platform-card-num">0{i + 1}</span>
+                </div>
+                <h3 className="platform-card-title">{pillar.title}</h3>
+                <p className="platform-card-desc">{pillar.desc}</p>
+                <ul className="platform-card-points">
+                  {pillar.points.map((pt) => (
+                    <li key={pt}><CheckCircle size={16} />{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Jara Corporate ── */}
+      <section className="corporate">
+        <div className="container">
+          <div className="sec-head">
+            <div>
+              <span className="section-eyebrow">Jara Corporate</span>
+              <h2 className="sec-title">
+                Food supply for <span className="gradient-text">institutions that can&apos;t run out.</span>
+              </h2>
+            </div>
+            <p className="sec-intro">
+              A dedicated B2B division serving high-volume institutional buyers with reliable,
+              scheduled and cost-optimised food supply procurement.
+            </p>
+          </div>
+
+          <div className="corporate-grid">
+            {[
+              { icon: <Building size={22} />, title: 'Hotels', desc: 'Daily fresh ingredient supply for kitchens' },
+              { icon: <Utensils size={22} />, title: 'Restaurants', desc: 'Consistent quality and volume for menus' },
+              { icon: <HomeIcon size={22} />, title: 'Apartments', desc: 'Resident meal ingredient subscriptions' },
+              { icon: <Factory size={22} />, title: 'Catering Companies', desc: 'Bulk orders for events and functions' },
+              { icon: <Briefcase size={22} />, title: 'Corporate Offices', desc: 'Employee meal programmes and pantries' },
+              { icon: <School size={22} />, title: 'Schools & Institutions', desc: 'Nutrition-compliant food procurement' },
+            ].map((c) => (
+              <div key={c.title} className="corporate-item">
+                <span className="corporate-icon">{c.icon}</span>
+                <div>
+                  <h3 className="corporate-title">{c.title}</h3>
+                  <p className="corporate-desc">{c.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="corporate-cta">
+            <p>Need scheduled, high-volume supply for your organisation?</p>
+            <Link to="/contact" className="btn-primary sec-btn">
+              Talk to Jara Corporate <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Meal Predictor ── */}
+      <section className="predictor">
+        <div className="container predictor-grid">
+          <div>
+            <div className="predictor-badges">
+              <span className="section-eyebrow">Meal Predictor</span>
+              <span className="soon-badge"><span className="soon-dot" />Coming soon</span>
+            </div>
+            <h2 className="sec-title">
+              Eat well, <span className="gradient-text">planned for you.</span>
+            </h2>
+            <p className="sec-lead">
+              AI-powered meal planning for health-conscious users, especially those with
+              underlying conditions. Automatic ingredient identification, nutritional
+              optimisation and seamless ordering.
+            </p>
+            <blockquote className="predictor-quote">
+              &ldquo;Statistics show that we are what we eat. Eat well and live well.&rdquo;
+            </blockquote>
+          </div>
+
+          <div className="predictor-list">
+            {[
+              { icon: <Award size={22} />, title: 'Meal-Planning Subscriptions', desc: 'Tiered monthly and annual plans with personalised nutrition goals, condition-specific menus and automated shopping lists.' },
+              { icon: <Calendar size={22} />, title: 'Weekly & Monthly Meal Plans', desc: 'Pre-curated plans for families, fitness enthusiasts, medical diets (diabetic, hypertension, keto) and cultural preferences.' },
+              { icon: <Brain size={22} />, title: 'Smart Recommendations', desc: 'Suggestions based on health data, seasonal availability, budget and vendor proximity.' },
+            ].map((m) => (
+              <div key={m.title} className="predictor-item">
+                <span className="predictor-icon">{m.icon}</span>
+                <div>
+                  <h3 className="predictor-title">{m.title}</h3>
+                  <p className="predictor-desc">{m.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Investment Opportunities ── */}
+      <section className="invest">
+        <div className="container">
+          <div className="sec-head">
+            <div>
+              <span className="section-eyebrow">Partner &amp; Invest</span>
+              <h2 className="sec-title">
+                Build Africa&apos;s food infrastructure <span className="gradient-text">with us.</span>
+              </h2>
+            </div>
+            <p className="sec-intro">
+              Multiple pathways to participate in building Africa&apos;s food supply infrastructure,
+              from performance-based referrals to strategic partnership.
+            </p>
+          </div>
+
+          <div className="invest-grid">
+            {[
+              { icon: <Target size={22} />, tag: 'Territory Rights', title: 'Jara Franchise', desc: 'Territory-based franchise model for market operations, vendor onboarding and logistics coordination in new cities.' },
+              { icon: <Users size={22} />, tag: 'Performance-Based', title: 'Refer & Earn', desc: 'Commission-based referral programme for vendor acquisition, customer onboarding and corporate lead generation.' },
+              { icon: <PieChart size={22} />, tag: 'Equity Upside', title: 'Shareholding', desc: 'Equity participation in the platform, benefiting from transaction volume growth across all revenue streams.' },
+              { icon: <Award size={22} />, tag: 'Strategic Role', title: 'Co-Founder Partnership', desc: 'Strategic operational partnership with equity, governance rights and revenue share in specific verticals or geographies.' },
+            ].map((o) => (
+              <article key={o.title} className="invest-card">
+                <div className="invest-card-top">
+                  <span className="invest-icon">{o.icon}</span>
+                  <span className="invest-tag">{o.tag}</span>
+                </div>
+                <h3 className="invest-title">{o.title}</h3>
+                <p className="invest-desc">{o.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Investment Positioning ── */}
+      <section className="moat">
+        <div className="container moat-grid">
+          <div>
+            <h2 className="sec-title">
+              Our <span className="gradient-text">Investment Positioning</span>
+            </h2>
+            <p className="sec-lead">
+              JaraMarket&apos;s defensibility comes from the unique combination of four infrastructure
+              layers.
+            </p>
+
+            <ol className="moat-layers">
+              {[
+                { icon: <GlobeIcon size={20} />, title: 'Digital Commerce', desc: 'Consumer marketplace with recipe intelligence, habitual ordering and high-frequency engagement data.' },
+                { icon: <Users size={20} />, title: 'Vendor Infrastructure', desc: 'Proprietary vendor onboarding, device deployment, performance management and settlement rails.' },
+                { icon: <Package size={20} />, title: 'Procurement Technology', desc: 'Smart sourcing, supplier integration, demand forecasting and inventory orchestration.' },
+                { icon: <Truck size={20} />, title: 'Logistics Intelligence', desc: 'Ryda Dispatch network: multi-vendor consolidation, route optimisation and last-mile coordination.' },
+              ].map((l, i) => (
+                <li key={l.title} className="moat-layer">
+                  <span className="moat-num">{i + 1}</span>
+                  <div>
+                    <h3 className="moat-title">{l.icon}{l.title}</h3>
+                    <p className="moat-desc">{l.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <aside className="moat-card">
+            <span className="moat-card-icon"><TrendingUp size={24} /></span>
+            <h3 className="moat-card-title">The JaraMarket flywheel</h3>
+            <ul className="moat-flow">
+              {['More consumers', 'More vendors', 'Better procurement', 'Lower logistics costs', 'Better experience'].map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+            <p className="moat-card-text">
+              Each turn drives more volume, compounding defensibility at every layer.
+            </p>
+            <Link to="/contact" className="btn-primary sec-btn">
+              Discuss Investment <ArrowRight size={18} />
+            </Link>
+          </aside>
         </div>
       </section>
 
       {/* ── Vision Banner ── */}
-      <section style={{
-        padding: '80px 0',
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--card-border)'
-      }}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: 'clamp(26px, 4vw, 40px)', marginBottom: '20px' }}>
-            Building Africa's <span className="gradient-text">Food Future</span>
-          </h2>
-          <p style={{
-            fontSize: '18px',
-            color: 'var(--text-secondary)',
-            maxWidth: '700px',
-            margin: '0 auto 40px',
-            lineHeight: '1.7'
-          }}>
-            JaraMarket is evolving into a full African food commerce ecosystem — a recipe intelligence
-            platform, smart nutrition marketplace, vendor digitization network, and logistics-driven
-            food infrastructure company across Africa.
-          </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/register" className="btn-primary" style={{ padding: '14px 32px', fontSize: '17px' }}>
-              Start Your Journey <ArrowRight size={18} />
-            </Link>
-            <a
-              href="mailto:support@jaramarket.com.ng"
-              className="glass"
-              style={{
-                padding: '14px 32px',
-                borderRadius: '12px',
-                fontWeight: '600',
-                fontSize: '17px',
-                display: 'flex',
-                alignItems: 'center'
-              }}
-            >
-              Contact Us
-            </a>
+      <section className="vision">
+        <div className="container">
+          <div className="vision-box">
+            <span className="section-eyebrow">Our Vision</span>
+            <h2 className="vision-title">Building Africa&apos;s food future.</h2>
+            <p className="vision-text">
+              JaraMarket is evolving into a full African food commerce ecosystem: a recipe
+              intelligence platform, smart nutrition marketplace, vendor optimisation network and
+              logistics-driven food infrastructure company.
+            </p>
+            <div className="vision-ctas">
+              <Link to="/contact" className="btn-primary sec-btn">
+                Partner With Us <ArrowRight size={18} />
+              </Link>
+              <a href="mailto:support@jaramarket.com.ng" className="vision-btn-ghost">
+                Contact Us
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </div>
   );
 };
-
-/* ── Sub-components ── */
-
-const CategoryCard = ({ emoji, name, image }) => (
-  <div
-    className="card glass"
-    style={{
-      textAlign: 'center',
-      padding: '28px 16px',
-      cursor: 'pointer',
-      transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-    }}
-    onMouseOver={(e) => {
-      e.currentTarget.style.transform = 'translateY(-6px)';
-      e.currentTarget.style.boxShadow = 'var(--shadow-lg)';
-    }}
-    onMouseOut={(e) => {
-      e.currentTarget.style.transform = 'translateY(0)';
-      e.currentTarget.style.boxShadow = '';
-    }}
-  >
-    {image ? (
-      <img 
-        src={image} 
-        alt={name} 
-        style={{ 
-          width: '60px', 
-          height: '60px', 
-          borderRadius: '50%', 
-          objectFit: 'cover', 
-          marginBottom: '12px',
-          margin: '0 auto 12px',
-          display: 'block'
-        }} 
-      />
-    ) : (
-      <span style={{ fontSize: '40px', display: 'block', marginBottom: '12px' }}>{emoji || '📦'}</span>
-    )}
-    <p style={{ fontWeight: '600', fontSize: '14px' }}>{name}</p>
-  </div>
-);
-
-const StatItem = ({ value, label }) => (
-  <div style={{ textAlign: 'center' }}>
-    <h3 style={{ fontSize: '36px', color: 'var(--primary)', marginBottom: '4px' }}>{value}</h3>
-    <p style={{ color: 'var(--text-secondary)', fontWeight: '500' }}>{label}</p>
-  </div>
-);
-
-const CheckItem = ({ text }) => (
-  <li style={{ display: 'flex', alignItems: 'center', gap: '12px', fontWeight: '500' }}>
-    <div style={{
-      color: 'var(--primary)',
-      background: 'var(--primary-glow)',
-      padding: '4px',
-      borderRadius: '50%',
-      display: 'flex',
-      flexShrink: 0
-    }}>
-      <ShieldCheck size={16} />
-    </div>
-    {text}
-  </li>
-);
-
-const FeatureCard = ({ icon, title, desc }) => (
-  <div className="card glass" style={{ textAlign: 'left' }}>
-    <div style={{
-      width: '48px',
-      height: '48px',
-      background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-      borderRadius: '12px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'var(--btn-text)',
-      marginBottom: '20px'
-    }}>
-      {icon}
-    </div>
-    <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>{title}</h3>
-    <p style={{ color: 'var(--text-secondary)', fontSize: '15px' }}>{desc}</p>
-  </div>
-);
 
 export default Home;

@@ -1,45 +1,107 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Clock, Wallet, Scale, Mail, Info } from 'lucide-react';
 import SEO from '../components/SEO';
 
+const SECTIONS = [
+  { id: 'eligibility', title: 'Eligibility' },
+  { id: 'services', title: 'Services Provided' },
+  { id: 'accounts', title: 'User Accounts' },
+  { id: 'orders', title: 'Orders & Deliveries' },
+  { id: 'payments', title: 'Wallet & Payments' },
+  { id: 'ip', title: 'Intellectual Property' },
+  { id: 'liability', title: 'Limitation of Liability' },
+  { id: 'law', title: 'Governing Law' },
+  { id: 'contact', title: 'Contact Information' },
+];
+
 const TermsOfService = () => {
+  const [active, setActive] = useState(SECTIONS[0].id);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  // Highlight the section currently in view in the table of contents
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-120px 0px -65% 0px' },
+    );
+    SECTIONS.forEach((s) => {
+      const el = document.getElementById(s.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="container animate-fade" style={{ paddingTop: '120px', paddingBottom: '100px' }}>
-      <SEO 
-        title="Terms of Service" 
+    <div className="legal-page animate-fade">
+      <SEO
+        title="Terms of Service"
         description="Read the terms and conditions for using JaraMarket services."
       />
-      
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ fontSize: '36px', marginBottom: '16px' }}>Terms of Service</h1>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '40px' }}>Effective Date: May 8, 2026</p>
 
-        <section style={{ marginBottom: '32px' }}>
-          <p style={{ fontSize: '18px', lineHeight: '1.8', marginBottom: '24px' }}>
-            Welcome to JaraMarket. By accessing or using our website, mobile applications, wallet services, vendor systems, delivery network, or related services, you agree to comply with these Terms of Service.
+      {/* Header */}
+      <section className="legal-hero">
+        <div className="container legal-hero-inner">
+          <span className="section-eyebrow">Legal</span>
+          <h1 className="legal-title">Terms of Service</h1>
+          <p className="legal-meta">Effective date: May 8, 2026</p>
+          <p className="legal-lead">
+            Welcome to JaraMarket. By accessing or using our website, mobile applications, wallet
+            services, vendor systems, delivery network, or related services, you agree to comply with
+            these Terms of Service.
           </p>
-          <p style={{ fontSize: '18px', lineHeight: '1.8' }}>
+        </div>
+      </section>
+
+      <div className="container legal-body">
+        {/* Table of contents */}
+        <aside className="legal-toc" aria-label="On this page">
+          <p className="legal-toc-label">On this page</p>
+          <ol>
+            {SECTIONS.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className={active === s.id ? 'is-active' : ''}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>{s.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+
+        <article className="legal-content">
+          {/* At a glance */}
+          <div className="legal-glance">
+            <p className="legal-glance-title">At a glance</p>
+            <div className="legal-glance-grid">
+              <div><Clock size={20} /><p>Delivery timelines are estimates and may vary.</p></div>
+              <div><Wallet size={20} /><p>Wallet balances can only be used within JaraMarket services.</p></div>
+              <div><Scale size={20} /><p>These Terms are governed by the laws of Nigeria.</p></div>
+            </div>
+          </div>
+
+          <p className="legal-agree">
             If you do not agree with these terms, please do not use the platform.
           </p>
-        </section>
 
-        <hr style={{ border: 'none', borderTop: '1px solid var(--card-border)', margin: '40px 0' }} />
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>1. Eligibility</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              You must be legally capable of entering into binding agreements under applicable laws to use JaraMarket services. By using the platform, you confirm that the information you provide is accurate, you will use the platform lawfully, and you are responsible for activities under your account.
+          <section id="eligibility" className="legal-section">
+            <h2><span>01</span>Eligibility</h2>
+            <p>
+              You must be legally capable of entering into binding agreements under applicable laws to use JaraMarket
+              services. By using the platform, you confirm that the information you provide is accurate, you will use
+              the platform lawfully, and you are responsible for activities under your account.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>2. Services Provided</h2>
-            <p style={{ marginBottom: '12px' }}>JaraMarket provides:</p>
-            <ul style={{ paddingLeft: '20px', lineHeight: '1.8' }}>
+          <section id="services" className="legal-section">
+            <h2><span>02</span>Services Provided</h2>
+            <p>JaraMarket provides:</p>
+            <ul>
               <li>Recipe and grocery marketplace services</li>
               <li>Ingredient sourcing and delivery</li>
               <li>Vendor marketplace access</li>
@@ -48,58 +110,75 @@ const TermsOfService = () => {
             </ul>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>3. User Accounts</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              Users are responsible for maintaining account confidentiality and all activities conducted through their account. JaraMarket reserves the right to suspend or terminate accounts involved in fraud, abuse, or violation of these Terms.
+          <section id="accounts" className="legal-section">
+            <h2><span>03</span>User Accounts</h2>
+            <p>
+              Users are responsible for maintaining account confidentiality and all activities conducted through their
+              account. JaraMarket reserves the right to suspend or terminate accounts involved in fraud, abuse, or
+              violation of these Terms.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>4. Orders & Deliveries</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              Orders are subject to vendor availability. Delivery timelines are estimates and may vary. Users must provide accurate delivery information. Failed deliveries caused by incorrect information may attract additional charges.
+          <section id="orders" className="legal-section">
+            <h2><span>04</span>Orders &amp; Deliveries</h2>
+            <p>
+              Orders are subject to vendor availability. Delivery timelines are estimates and may vary. Users must
+              provide accurate delivery information. Failed deliveries caused by incorrect information may attract
+              additional charges.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>5. Wallet & Payments</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              Wallet balances may only be used within approved JaraMarket services. Users are responsible for verifying transactions. JaraMarket does not store full debit or credit card details on its servers.
+          <section id="payments" className="legal-section">
+            <h2><span>05</span>Wallet &amp; Payments</h2>
+            <p>
+              Wallet balances may only be used within approved JaraMarket services. Users are responsible for
+              verifying transactions. JaraMarket does not store full debit or credit card details on its servers.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>6. Intellectual Property</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              All platform content including logos, branding, software, designs, recipes, and graphics remain the property of JaraMarket or its licensors and may not be copied or distributed without permission.
+          <section id="ip" className="legal-section">
+            <h2><span>06</span>Intellectual Property</h2>
+            <p>
+              All platform content including logos, branding, software, designs, recipes, and graphics remain the
+              property of JaraMarket or its licensors and may not be copied or distributed without permission.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>7. Limitation of Liability</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              To the maximum extent permitted by law, JaraMarket shall not be liable for indirect damages, delivery delays, vendor stock shortages, or third-party payment failures. Services are provided on an "as available" basis.
-            </p>
+          <section id="liability" className="legal-section">
+            <h2><span>07</span>Limitation of Liability</h2>
+            <div className="legal-callout">
+              <Info size={18} />
+              <p>
+                To the maximum extent permitted by law, JaraMarket shall not be liable for indirect damages, delivery
+                delays, vendor stock shortages, or third-party payment failures. Services are provided on an
+                &ldquo;as available&rdquo; basis.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>8. Governing Law</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              These Terms shall be governed by the laws of the Federal Republic of Nigeria.
-            </p>
+          <section id="law" className="legal-section">
+            <h2><span>08</span>Governing Law</h2>
+            <p>These Terms shall be governed by the laws of the Federal Republic of Nigeria.</p>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>9. Contact Information</h2>
-            <p style={{ lineHeight: '1.8' }}>
-              For support or legal inquiries:<br />
-              <strong>JaraMarket Support Team</strong><br />
-              Email: support@jaramarket.com.ng<br />
-              Website: jaramarket.com.ng
-            </p>
+          <section id="contact" className="legal-section">
+            <h2><span>09</span>Contact Information</h2>
+            <p>For support or legal inquiries:</p>
+            <div className="legal-contact">
+              <span className="legal-contact-icon"><Mail size={20} /></span>
+              <div>
+                <p className="legal-contact-name">JaraMarket Support Team</p>
+                <p>Email: <a href="mailto:support@jaramarket.com.ng">support@jaramarket.com.ng</a></p>
+                <p>Website: <a href="https://jaramarket.com.ng">jaramarket.com.ng</a></p>
+              </div>
+            </div>
           </section>
-        </div>
+
+          <p className="legal-footnote">
+            See also our <Link to="/privacy">Privacy Policy</Link>. Need help? Visit the{' '}
+            <Link to="/support">Support Centre</Link>.
+          </p>
+        </article>
       </div>
     </div>
   );
