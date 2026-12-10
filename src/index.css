@@ -1748,12 +1748,22 @@ button {
 
 .faq-a-inner { overflow: hidden; }
 
-.faq-a-inner p {
+.faq-a-body {
   padding: 0 24px 24px 53px;
   font-size: 15.5px;
   line-height: 1.75;
   color: var(--text-secondary);
 }
+
+.faq-a-body > * + * { margin-top: 10px; }
+
+.faq-a-body ul,
+.faq-a-body ol { padding-left: 22px; }
+
+.faq-a-body ul { list-style: disc; }
+.faq-a-body ol { list-style: decimal; }
+
+.faq-a-body li + li { margin-top: 4px; }
 
 .faq-empty {
   padding: 48px 24px;
@@ -1816,7 +1826,7 @@ button {
   .faq-q { padding: 18px 16px; gap: 12px; }
   .faq-q-num { display: none; }
   .faq-q-text { font-size: 16px; }
-  .faq-a-inner p { padding: 0 16px 20px; }
+  .faq-a-body { padding: 0 16px 20px; }
   .faq-support { padding: 32px 22px; flex-direction: column; align-items: stretch; text-align: center; }
   .faq-support-actions { flex-direction: column; }
   .faq-support-actions a { justify-content: center; }

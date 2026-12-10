@@ -35,10 +35,10 @@ const QUICK_HELP = [
 ];
 
 const TOPICS = [
-  { icon: <BookOpen size={20} />, title: 'Getting started', desc: 'How JaraMarket works and what you can order', topic: 'start' },
-  { icon: <Truck size={20} />, title: 'Orders & delivery', desc: 'Delivery areas, times and minimum orders', topic: 'delivery' },
-  { icon: <CreditCard size={20} />, title: 'Payments & refunds', desc: 'Payment methods and our refund policy', topic: 'payments' },
-  { icon: <Users size={20} />, title: 'Vendors & services', desc: 'Selling on JaraMarket and meal planning', topic: 'more' },
+  { icon: <BookOpen size={20} />, title: 'Getting started', desc: 'What JaraMarket is and who it serves', topic: 'start' },
+  { icon: <Truck size={20} />, title: 'Orders & delivery', desc: 'Delivery times, tracking and ordering for others', topic: 'delivery' },
+  { icon: <CreditCard size={20} />, title: 'Payments & pricing', desc: 'Costs, charges and paying safely', topic: 'payments' },
+  { icon: <Users size={20} />, title: 'Quality & support', desc: 'Fresh ingredients, cancellations and becoming a vendor', topic: 'quality' },
 ];
 
 const TICKET_TOPICS = ['Order issue', 'Delivery', 'Payment or refund', 'Account or app', 'Vendor enquiry', 'Other'];
